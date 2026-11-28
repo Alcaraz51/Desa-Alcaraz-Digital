@@ -1,0 +1,818 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Desa Alcaraz Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2d3a4f;--pn:#fffaf0ee;--ac:#ff8f6b;--bl:#5aa9e6;--ok:#6cc07a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--ink:#e8eef7;--pn:#27324af2}}
+:root[data-theme=dark]{--ink:#e8eef7;--pn:#27324af2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#bfe6ff;font:500 14px 'Baloo 2',system-ui,sans-serif;color:var(--ink)}
+canvas#c{position:fixed;inset:0;width:100%;height:100%}
+#hud{position:fixed;inset:0;pointer-events:none;padding:8px 10px}
+#hud>*{pointer-events:auto;position:absolute}
+.p{background:var(--pn);border-radius:14px;padding:6px 10px;line-height:1.2;box-shadow:0 2px 0 #0002}
+#tl{left:calc(10px + env(safe-area-inset-left,0px));top:8px}
+#tc{left:50%;top:8px;transform:translateX(-50%);text-align:center}
+#tc .r{display:flex;gap:4px;margin-top:4px;justify-content:center}
+#tr{right:calc(10px + env(safe-area-inset-right,0px));top:8px;display:flex;gap:6px;align-items:flex-start}
+#mm{width:110px;height:110px;border-radius:14px;border:3px solid var(--pn)}
+.b{width:38px;height:38px;border:0;border-radius:12px;background:var(--pn);color:var(--ink);font:700 16px 'Baloo 2';box-shadow:0 2px 0 #0003;cursor:pointer}
+.b:active{transform:translateY(2px)}
+#jb{left:calc(26px + env(safe-area-inset-left,0px));bottom:26px;width:120px;height:120px;border-radius:50%;background:#ffffff66;border:3px solid #fff}
+#jk{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:var(--ac);box-shadow:0 2px 0 #0004;pointer-events:none}
+#ab{right:calc(18px + env(safe-area-inset-right,0px));bottom:22px;display:flex;gap:10px;align-items:flex-end}
+#ab .b{width:60px;height:60px;border-radius:50%;font-size:14px}
+#ab .it{width:84px;height:84px;background:var(--ac);color:#fff;font-size:15px}
+#pn{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#0005;z-index:5}
+.bx{background:var(--pn);width:min(92vw,520px);max-height:88vh;overflow:auto;border-radius:18px;padding:14px;position:relative;touch-action:pan-y}
+.bx *{touch-action:pan-y}.bx{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.bd button,.x{touch-action:manipulation;cursor:pointer;min-height:34px}.bd .g button{min-height:48px}.tt{font-size:19px}.x{position:absolute;right:10px;top:10px;border:0;background:#0002;border-radius:50%;width:30px;height:30px;color:var(--ink)}
+.bd p{margin:5px 0}.bd button{margin:3px 3px 3px 0;padding:6px 10px;border:0;border-radius:10px;background:var(--bl);color:#fff;font:700 13px 'Baloo 2'}
+.bd button.o{background:var(--ok)}.bd button.d{background:#888}.bd .g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.bd .g button{padding:12px 4px}
+.bd small{opacity:.75}.sw{display:inline-block;width:30px;height:30px;border-radius:50%;margin:3px;border:3px solid #fff;vertical-align:middle}
+#ts{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--pn);padding:6px 14px;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20;max-width:80vw;text-align:center}
+#st{position:fixed;inset:0;z-index:9;background:linear-gradient(#bfe6ff,#d8f2c9);display:flex;text-align:center;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}#st *{touch-action:pan-y}#st .go{touch-action:manipulation}#st>div{margin:auto;padding:10px 0}@media(max-height:480px){#st h1{font-size:22px}#st p{margin:3px 0}#st input{padding:5px}#st .go{padding:7px 18px;margin:4px}}
+#st h1{margin:0;font-size:34px;line-height:1}#st input{font:inherit;padding:8px;border-radius:10px;border:2px solid var(--bl);width:200px;text-align:center;user-select:text;background:#fff;color:#2d3a4f}
+#st .go{margin:8px 4px;padding:10px 22px;border:0;border-radius:14px;background:var(--ac);color:#fff;font:700 17px 'Baloo 2'}
+#st{color:#2d3a4f}#rot{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:8;background:var(--pn);padding:10px 16px;border-radius:14px;pointer-events:none}
+@media(orientation:portrait){#rot{display:block}}
+:root{--ink:#243447;--pn:#fffaf1d9;--ac:#ff7a59;--bl:#2a9d8f;--ok:#4caf7a;--line:#24344722}
+@media(prefers-color-scheme:dark){:root{--ink:#eaf0f8;--pn:#1d2740d9;--line:#ffffff24}}
+.p,.b,#mm,.bx{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.p{border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 14px #0002;padding:7px 12px}
+#tl br{display:none}#tl>b{display:block;font-size:15px}#tl span{display:inline-block;margin-right:8px;font-size:12px}
+.nbw{margin-top:3px;display:flex;gap:7px;flex-wrap:wrap}.nb{display:inline-flex;align-items:center;gap:3px;font-size:12px}.nb i{display:block;width:30px;height:6px;border-radius:4px;background:#0003;overflow:hidden}.nb i b{display:block;height:100%;border-radius:4px}
+#ck{font-weight:700}.b{border:1px solid var(--line);box-shadow:0 3px 10px #0002}
+#mm{width:100px;height:100px;border:2px solid var(--pn)}
+#jb{background:#ffffff38;border:2px solid #ffffffa8;box-shadow:inset 0 0 20px #0002}#jk{background:linear-gradient(#ff9d82,var(--ac));border:2px solid #fff}
+#ab .b{width:54px;height:54px;font-size:13px}#ab .it{width:78px;height:78px;background:linear-gradient(#ff9d82,var(--ac));color:#fff;border:2px solid #fff;font-size:14px}
+#pn{z-index:12;background:#0a122066;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.bx{padding:0;border:1px solid var(--line);box-shadow:0 14px 44px #0005;border-radius:20px}
+.tt{display:block;padding:14px 50px 10px 18px;font-size:20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--pn);z-index:1}.bd{padding:10px 18px 18px}
+.x{top:9px;right:12px;width:32px;height:32px;background:#0001;z-index:2}
+.bd button{border-radius:999px;padding:8px 15px;background:var(--bl);box-shadow:0 2px 0 #0002}.bd button.o{background:var(--ac)}.bd button.d{background:#8a93a3}
+.bd .g{gap:8px}.bd .g button{background:var(--pn);color:var(--ink);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;box-shadow:none;font-size:13px}.bd p{margin:7px 0;line-height:1.3}
+#st{background:linear-gradient(160deg,#bfe6ff,#ffe9c9 60%,#d8f2c9)}#st>div{background:#ffffffb3;border-radius:24px;padding:16px 28px;box-shadow:0 10px 30px #0002}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud">
+ <div id="tl" class="p"><b id="nm"></b><br><span id="mn"></span><br><span id="kz"></span><br><span id="gp"></span></div>
+ <div id="tc"><div class="p" id="ck"></div><div class="r">
+  <button class="b" onclick="camMode()" title="Kamera">📷</button><button class="b" onclick="camReset()" title="Reset kamera">⟲</button><button class="b" onclick="openInfo()">ℹ️</button><button class="b" onclick="toast('Kendaraan: Segera Hadir')">🚗</button><button class="b" onclick="setW((W+1)%3)">🌦</button></div></div>
+ <div id="tr"><canvas id="mm" width="110" height="110" onclick="openPeta()"></canvas><button class="b" onclick="openMenu()">☰</button></div>
+ <div id="jb"><div id="jk"></div></div>
+ <div id="ab"><button class="b" id="sp" onclick="sprint=!sprint;this.style.background=sprint?'var(--ac)':''">Lari</button><button class="b" onpointerdown="jumpReq=1">Lompat</button><button class="b it" id="it" onclick="interact()">Aksi</button></div>
+</div>
+<div id="pn"></div><div id="ts"></div><div id="rot">Putar HP ke mode landscape</div>
+<div id="st"><div><h1>DESA ALCARAZ<br>DIGITAL</h1><p>Satu Desa, Banyak Cerita.</p>
+<p id="ld">Memuat dunia 3D…</p><div id="sf" style="display:none"><input id="in" maxlength="14" placeholder="Nama Lurah" value="Lurah"><p>Warna baju<br><span id="sw"></span></p>
+<input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN 4-6 angka"><input id="kl" type="password" maxlength="12" placeholder="Kode Warga (mis. WRG-2026-001)" style="margin-top:6px"><span id="cont" style="display:none"></span><button class="go" onclick="login()">Masuk / Daftar</button><button class="go" style="background:#888" onclick="resetG()">Reset akun</button><p><small>Akun tersimpan di perangkat ini (belum ada server).</small></p></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
+
+
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js">
+
+
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js">
+
+
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js">
+
+
+</script>
+<script>
+const $=s=>document.querySelector(s),R=(a,b)=>a+Math.random()*(b-a),Pk=a=>a[Math.random()*a.length|0],cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rp=n=>n>1e14?'Rp ∞':(n<0?'-':'')+'Rp'+Math.round(Math.abs(n)).toLocaleString('id-ID');
+const KEY='alcaraz16',POP=60;
+let S={name:'Lurah',shirt:0xff8f6b,dompet:5e6,kas:5e8,inv:{},log:[],h:7,hari:1,bahagia:70,kerja:0,dev:20,fas:0,misi:[0,0,0,0],px:0,pz:4,yaw:0};
+let tilt=0,started=0,pOpen=0,cur=null,W=0,sprint=false,jumpReq=0,mode=0,yaw=0,pitch=.85,dist=30,cs=1,tgt=-1,toTm;
+window.onerror=(m)=>{try{toast('Error: '+m)}catch(e){}};
+function toast(t){const e=$('#ts');e.textContent=t;e.style.opacity=1;clearTimeout(toTm);toTm=setTimeout(()=>e.style.opacity=0,2300)}
+if(!window.THREE){$('#ld').textContent='Gagal memuat Three.js. Periksa koneksi internet lalu muat ulang.';throw 0}
+/* ===== scene ===== */
+const cv=$('#c'),ren=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});
+ren.setPixelRatio(Math.min(devicePixelRatio,1.5));ren.shadowMap.enabled=true;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.5,400),sky=new THREE.Color(0xbfe6ff);
+scene.background=sky;scene.fog=new THREE.Fog(sky,70,250);
+const hemi=new THREE.HemisphereLight(0xffffff,0x88aa77,.7);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff1d6,1);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,far:200});sun.shadow.bias=-.0006;scene.add(sun,sun.target);
+function resize(){ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',resize);resize();
+const M=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o)),wm=M(0xfff3b0,{emissive:0xffc857,emissiveIntensity:0});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(440,440),M(0x9fd88b));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const RD=[-160,-120,-80,-40,0,40,80,120,160],B=[],HP=[],roadM=M(0x8d96a6);
+RD.forEach(v=>{[0,1].forEach(a=>{const r=new THREE.Mesh(new THREE.PlaneGeometry(a?340:8,a?8:340),roadM);r.rotation.x=-Math.PI/2;r.position.set(a?0:v,.04+a*.005,a?v:0);r.receiveShadow=true;scene.add(r)})});
+const dm=new THREE.Object3D(),gB=new THREE.BoxGeometry(1,1,1),gR=new THREE.ConeGeometry(.7071,1,4).rotateY(Math.PI/4);
+function inst(g,m,n,fn,sh){const im=new THREE.InstancedMesh(g,m,n);for(let i=0;i<n;i++){dm.position.set(0,0,0);dm.rotation.set(0,0,0);dm.scale.set(1,1,1);const c=fn(i);dm.updateMatrix();im.setMatrixAt(i,dm.matrix);if(c)im.setColorAt(i,new THREE.Color(c))}im.frustumCulled=false;im.castShadow=!!sh;scene.add(im);return im}
+/* layout: blok 32x32 di antara jalan */
+const CV={'-20,-20':'balai','20,-20':'plaza','-20,20':'sekolah','20,20':'pkm','60,-20':'pasar','-60,-20':'mini'},cen=[-140,-100,-60,-20,20,60,100,140];
+cen.forEach(x=>cen.forEach(z=>{if(!CV[x+','+z])for(const ox of[-8,8])for(const oz of[-10,0,10])HP.push([x+ox,z+oz])}));
+const WC=['#ffd6a5','#fdffb6','#caffbf','#9bf6ff','#a0c4ff','#ffc6ff','#ffadad','#f1e3d3'],RC=['#e76f51','#457b9d','#6d597a','#2a9d8f','#b56576','#8d6e63'];
+const hs=HP.map(()=>[Pk(WC),Pk(RC),R(.9,1.15)]);
+HP.forEach(p=>B.push({x:p[0],z:p[1],w:3.5,d:3.5}));
+const HN=HP.length;
+function place(i,x,y,z,sx,sy,sz){dm.position.set(x,y,z);dm.scale.set(sx,sy,sz)}
+const wall=new THREE.InstancedMesh(gB,M(0xffffff),HN),roof=new THREE.InstancedMesh(gR,M(0xffffff),HN),win=new THREE.InstancedMesh(gB,wm,HN);
+HP.forEach((p,i)=>{const h=hs[i];dm.rotation.set(0,0,0);dm.position.set(p[0],2*h[2],p[1]);dm.scale.set(7,4*h[2],7);dm.updateMatrix();wall.setMatrixAt(i,dm.matrix);wall.setColorAt(i,new THREE.Color(h[0]));
+dm.position.set(p[0],4*h[2]+1.4,p[1]);dm.scale.set(8.4,3,8.4);dm.updateMatrix();roof.setMatrixAt(i,dm.matrix);roof.setColorAt(i,new THREE.Color(h[1]));
+dm.position.set(p[0],2.2*h[2],p[1]+3.5);dm.scale.set(2,1.3,.3);dm.updateMatrix();win.setMatrixAt(i,dm.matrix)});
+[wall,roof,win].forEach(m=>{m.frustumCulled=false;m.castShadow=m!==win;scene.add(m)});
+/* pohon & lampu */
+const tp=[];cen.forEach(x=>cen.forEach(z=>{if(!CV[x+','+z])[[-14,-14],[14,-14],[-14,14],[14,14]].forEach(o=>tp.push([x+o[0],z+o[1]]))}));
+const trM=M(0x8a6a4f),lfM=M(0x6cc07a);
+const tr1=inst(new THREE.CylinderGeometry(.35,.45,2,6).translate(0,1,0),trM,tp.length,i=>{dm.position.set(tp[i][0],0,tp[i][1])});
+const tr2=inst(new THREE.IcosahedronGeometry(2.1,0).translate(0,3.6,0),lfM,tp.length,i=>{dm.position.set(tp[i][0],0,tp[i][1]);dm.scale.set(1,R(.85,1.2),1);return Pk(['#6cc07a','#8fd16f','#52b788'])},1);
+const lm=M(0xffffff,{emissive:0xffe08a,emissiveIntensity:0}),lp=[];RD.forEach(a=>RD.forEach(b=>lp.push([a+5,b+5])));
+inst(new THREE.CylinderGeometry(.12,.15,5,5).translate(0,2.5,0),M(0x5b6575),lp.length,i=>{dm.position.set(lp[i][0],0,lp[i][1])});
+inst(new THREE.SphereGeometry(.5,8,6).translate(0,5.2,0),lm,lp.length,i=>{dm.position.set(lp[i][0],0,lp[i][1])});
+/* bangunan sipil */
+const L=[];
+function label(t,y){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='#fffaf0';g.roundRect?g.roundRect(0,0,256,64,16):g.rect(0,0,256,64);g.fill();g.fillStyle='#2d3a4f';g.font='700 34px sans-serif';g.textAlign='center';g.fillText(t,128,44);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));s.scale.set(9,2.25,1);s.position.y=y;return s}
+function bld(n,x,z,w,d,h,wc,rc,flat){const g=new THREE.Group(),b=new THREE.Mesh(gB,M(wc));b.scale.set(w,h,d);b.position.y=h/2;b.castShadow=b.receiveShadow=true;g.add(b);
+const r=new THREE.Mesh(flat?gB:gR,M(rc));r.scale.set(w*1.1,flat?.8:4,d*1.1);r.position.y=h+(flat?.4:2);r.castShadow=true;g.add(r);
+for(let k=-1;k<=1;k++){const q=new THREE.Mesh(gB,wm);q.scale.set(2.2,2,.3);q.position.set(k*w*.3,h*.55,d/2);g.add(q)}
+const dr=new THREE.Mesh(gB,M(0x8a6a4f));dr.scale.set(2.2,3.2,.4);dr.position.set(0,1.6,d/2);g.add(dr);g.add(label(n,h+6));g.position.set(x,0,z);scene.add(g);B.push({x,z,w:w/2,d:d/2});L.push({n,x,z,w,d});return g}
+const bal=bld('Balai Desa',-20,-22,22,13,7,'#fff1c9','#d1495b');for(let k=-2;k<=2;k++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,6),M(0xffffff));c.position.set(k*4.5,3,7.5);bal.add(c)}
+const fl=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,10),M(0xdddddd));fl.position.set(-12,5,8);bal.add(fl);const fg=new THREE.Mesh(gB,M(0xe63946));fg.scale.set(2.4,1.4,.1);fg.position.set(-10.8,9,8);bal.add(fg);
+bld('Sekolah',-20,18,24,14,7,'#cde7ff','#457b9d');bld('Puskesmas',20,18,20,14,7,'#ffffff','#2a9d8f');
+bld('Pasar',60,-22,26,16,5,'#ffe0b2','#f4a261',1);bld('Minimarket',-60,-22,16,12,5,'#d8f3dc','#e63946',1);
+const plz=new THREE.Mesh(new THREE.PlaneGeometry(28,28),M(0xeadfc8));plz.rotation.x=-Math.PI/2;plz.position.set(20,.06,-20);plz.receiveShadow=true;scene.add(plz);
+const fn=new THREE.Mesh(new THREE.CylinderGeometry(3,3.4,1,16),M(0x7fd1f0));fn.position.set(20,.5,-20);scene.add(fn);B.push({x:20,z:-20,w:3,d:3});
+[[-9,-9],[9,-9],[-9,9],[9,9],[0,-11],[0,11]].forEach(o=>{const t=new THREE.Mesh(new THREE.IcosahedronGeometry(2,0),lfM);t.position.set(20+o[0],3.4,-20+o[1]);scene.add(t);const s=new THREE.Mesh(new THREE.CylinderGeometry(.35,.4,2),trM);s.position.set(20+o[0],1,-20+o[1]);scene.add(s)});
+L.push({n:'Taman Balai Desa',x:20,z:-20,w:28,d:28,plaza:1});
+/* karakter */
+const gC=new THREE.CylinderGeometry(.42,.5,1.1,8),gH=new THREE.SphereGeometry(.45,10,8),gHr=new THREE.SphereGeometry(.48,10,8,0,6.3,0,1.5),gL=new THREE.BoxGeometry(.3,.9,.3).translate(0,-.45,0);
+function mkChar(shirt,hair){const g=new THREE.Group(),b=new THREE.Mesh(gC,M(shirt));b.position.y=1.55;const hd=new THREE.Mesh(gH,M(Pk([0xf1c27d,0xe0a96d,0xc68642,0x8d5524])));hd.position.y=2.4;const hr=new THREE.Mesh(gHr,M(hair));hr.position.y=2.45;g.add(b,hd,hr);g.legs=[];
+for(const s of[-1,1]){const p=new THREE.Group();p.position.set(s*.22,1,0);const l=new THREE.Mesh(gL,M(0x3d5a80));p.add(l);g.add(p);g.legs.push(p)}g.body=b;g.traverse(o=>o.castShadow=true);return g}
+const P=mkChar(S.shirt,0x2b2118);P.position.set(0,0,4);scene.add(P);let vy=0,ph=0;
+/* NPC */
+const NM=['Budi','Siti','Agus','Dewi','Joko','Rina','Slamet','Wati','Eko','Yanti','Hadi','Lestari','Bambang','Sari','Dimas','Putri','Wahyu','Ani','Rudi','Fitri'],NL=['Santoso','Wijaya','Hartono','Lestari','Pratama','Utami'];
+const JB=['Petani','Pedagang','Guru','Dokter','Perawat','Polisi','Petugas Kebersihan','Pegawai Desa','Sopir','Karyawan Toko','Pengusaha','Pekerja Konstruksi'],JW=[18,14,8,2,3,2,4,6,10,10,4,19];
+const NP=[];for(let i=0;i<60;i++){const o=mkChar(Pk([0xffadad,0x9bf6ff,0xcaffbf,0xffd6a5,0xbdb2ff,0xfdffb6]),Pk([0x222222,0x5a3825,0x888888]));scene.add(o);
+NP.push({o,n:Pk(NM)+' '+Pk(NL),age:(R(7,65))|0,job:JB[i%12],uang:(R(.2,6)*1e6)|0,sen:(R(50,95))|0,ax:i%2,line:Pk(RD),pos:R(-150,150),dir:Math.random()<.5?1:-1,off:Math.random()<.5?3:-3,spd:R(1.4,2.4),ph:R(0,6)})}
+function stat(n){const h=S.h;return h<5||h>=21?'Beristirahat di rumah':h<7?'Berangkat '+(n.age<17?'sekolah':'kerja'):h<11?(n.age<17?'Belajar di sekolah':'Bekerja sebagai '+n.job):h<14?'Belanja / makan siang':h<17?'Bekerja':h<19?'Berolahraga di taman':'Pulang ke rumah'}
+function npcUpd(dt){const night=S.h<5||S.h>=21;NP.forEach((n,i)=>{n.o.visible=!night||i%6==0;if(!n.o.visible)return;const sp=n.spd*dt*(S.h>=11&&S.h<14&&i%3==0?.3:1),o=n.pos;n.pos+=n.dir*sp;
+if(Math.abs(n.pos)>158)n.dir*=-1;if(Math.floor(o/40)!=Math.floor(n.pos/40)&&Math.random()<.4){const c=Math.round(n.pos/40)*40;const nl=n.line;n.line=c;n.pos=nl;n.ax=1-n.ax;n.dir=Math.random()<.5?1:-1}
+const a=n.pos,b=n.line+n.off,x=n.ax?b:a,z=n.ax?a:b;if(n.o.position.x!=x||n.o.position.z!=z){n.o.rotation.y=Math.atan2(n.ax?n.dir*0:n.dir,n.ax?n.dir:0)*0+(n.ax?(n.dir>0?0:Math.PI):(n.dir>0?Math.PI/2:-Math.PI/2))}
+n.o.position.set(x,0,z);n.ph+=dt*8;n.o.legs[0].rotation.x=Math.sin(n.ph)*.6;n.o.legs[1].rotation.x=-Math.sin(n.ph)*.6})}
+/* hujan */
+const RN=500,rA=new Float32Array(RN*3).map((_,i)=>i%3==1?R(0,30):R(-30,30)),rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(rA,3));
+const rain=new THREE.Points(rg,new THREE.PointsMaterial({color:0xaed6ff,size:.3}));rain.frustumCulled=false;rain.visible=false;scene.add(rain);
+function setW(w){W=w;rain.visible=w==2;toast(['Cuaca cerah','Mendung','Hujan'][w])}
+/* ===== input ===== */
+let jx=0,jy=0,jid=null;const jb=$('#jb'),jk=$('#jk'),K={};
+function jm(e){const r=jb.getBoundingClientRect(),Rr=r.width/2;let dx=e.clientX-r.left-Rr,dy=e.clientY-r.top-Rr;const d=Math.hypot(dx,dy),m=Math.min(d,Rr);if(d>0){dx=dx/d*m;dy=dy/d*m}jk.style.transform=`translate(${dx}px,${dy}px)`;jx=dx/Rr;jy=-dy/Rr}
+jb.onpointerdown=e=>{jid=e.pointerId;jb.setPointerCapture(jid);jm(e)};jb.onpointermove=e=>{if(e.pointerId==jid)jm(e)};jb.onpointerup=jb.onpointercancel=()=>{jid=null;jx=jy=0;jk.style.transform=''};
+const ptr=new Map(),pdist=()=>{const a=[...ptr.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])};let pd=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size==2)pd=pdist()};
+cv.onpointermove=e=>{const o=ptr.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size==1){yaw-=dx*.006*cs;let v=tilt>0?.08-tilt:pitch;v=cl(v+dy*.004*cs,-.6,1.4);pitch=Math.max(v,.08);tilt=Math.max(0,.08-v)}else if(ptr.size==2){const d=pdist();dist=cl(dist-(d-pd)*.06,6,60);pd=d}};
+cv.onpointerup=cv.onpointercancel=e=>ptr.delete(e.pointerId);cv.onwheel=e=>dist=cl(dist+e.deltaY*.02,6,60);
+addEventListener('keydown',e=>{K[e.code]=1;if(e.code=='Space')jumpReq=1;if(e.code=='KeyE')interact()});addEventListener('keyup',e=>K[e.code]=0);
+const MODES=[['Isometrik',.85,30],['Third-Person',.4,13],['Bebas (seret = miring)',.85,30]];
+function camMode(){mode=(mode+1)%3;tilt=0;pitch=MODES[mode][1];dist=MODES[mode][2];toast('Kamera: '+MODES[mode][0])}
+function camReset(){tilt=0;yaw=P.rotation.y+Math.PI;pitch=MODES[mode][1];dist=MODES[mode][2]}
+/* ===== panel ===== */
+function open(t,f){cur=[t,f];draw()}function draw(){$('#pn').innerHTML=`<div class="bx"><b class="tt">${cur[0]}</b><button class="x" onclick="closeP()">✕</button><div class="bd">${cur[1]()}</div></div>`;$('#pn').style.display='flex';pOpen=1}
+function closeP(){$('#pn').style.display='none';pOpen=0;cur=null}$('#pn').onpointerdown=e=>{if(e.target.id=='pn')closeP()};
+const tm=()=>String(S.h|0).padStart(2,'0')+':'+String((S.h%1*60)|0).padStart(2,'0'),part=()=>S.h<5||S.h>=19?'Malam':S.h<11?'Pagi':S.h<15?'Siang':'Sore';
+function tx(t,a,k){S.log.unshift(`H${S.hari} ${tm()} ${t} ${a>=0?'+':''}${rp(a)} (${k||'kas'})`);S.log=S.log.slice(0,30)}
+function spend(a,t){if(S.kas<a){toast('Kas desa tidak cukup');return 0}S.kas-=a;tx(t,-a);return 1}
+const unemp=()=>Math.max(0,Math.round(100-S.kerja/(POP*.6)*100)),inc=()=>0,exs=()=>0;
+const A={bonus(){if(spend(30e6,'Bonus warga')){S.bahagia=Math.min(100,S.bahagia+4);toast('Warga senang!')}draw()},
+jalan(){if(spend(25e6,'Perbaiki jalan')){S.dev=Math.min(100,S.dev+2)}draw()},
+fas(){if(spend(80e6,'Bangun fasilitas')){S.fas++;S.kerja+=12;S.dev=Math.min(100,S.dev+4);S.bahagia=Math.min(100,S.bahagia+2)}draw()},
+low(){if(spend(15e6,'Lowongan & gaji')){S.kerja+=8;S.bahagia=Math.min(100,S.bahagia+1)}draw()},
+bantu(){if(spend(20e6,'Bantuan virtual')){S.bahagia=Math.min(100,S.bahagia+2)}draw()},
+sand(){S.kas+=1e8;tx('Tambah kas (sandbox)',1e8);draw()},
+fire(){if(S.kerja>10){S.kerja-=5;S.bahagia=Math.max(0,S.bahagia-2);tx('Pemberhentian 5 pekerja',0)}draw()},
+buy(i){const it=SH[i];if(S.dompet<it[1]){toast('Uang tidak cukup');return}S.dompet-=it[1];S.inv[it[0]]=(S.inv[it[0]]||0)+1;toast('Dibeli: '+it[0]);draw()},
+use(k){const it=SH.find(s=>s[0]==k);if(it[2]=='Makanan'||it[2]=='Minuman'){S.inv[k]--;S.bahagia=Math.min(100,S.bahagia+1);toast('Enak! Bahagia +1')}else toast('Dekorasi rumah: Segera Hadir');if(!S.inv[k])delete S.inv[k];draw()},
+sell(k){const it=SH.find(s=>s[0]==k);S.inv[k]--;if(!S.inv[k])delete S.inv[k];S.dompet+=it[1]*.5;draw()},
+shirt(c){S.shirt=c;P.body.material.color.set(c);draw()},go(i){tgt=i;closeP();toast('Navigasi ke '+L[i].n)},
+tanya(){toast(Pk(['Cuaca bagus hari ini, Pak Lurah!','Jalan di dekat pasar mulai rusak.','Terima kasih sudah membangun desa.','Kami butuh lebih banyak lapangan kerja.']));},
+beri(){if(S.dompet<1e5){toast('Dompet kurang');return}S.dompet-=1e5;S.bahagia=Math.min(100,S.bahagia+1);if(cn)cn.uang+=1e5;toast('Bantuan Rp100.000 diberikan');}};
+const SH=[['Nasi Bungkus',15e3,'Makanan'],['Air Mineral',5e3,'Minuman'],['Es Teh',8e3,'Minuman'],['Kaos Desa',85e3,'Pakaian'],['Sofa',12e5,'Perabotan'],['Kasur',18e5,'Perabotan'],['Lampu Lava',15e4,'Dekorasi'],['Tanaman Hias',6e4,'Dekorasi'],['Rak Buku',45e4,'Perabotan'],['Poster',4e4,'Dekorasi'],['Panci',9e4,'Peralatan']];
+const MS=['Kunjungi Balai Desa','Kunjungi Pasar','Ngobrol / bantu warga','Kunjungi Sekolah'];let cn=null;
+const V={
+Keuangan:()=>`<p>Kas desa <b>${rp(S.kas)}</b></p><p>Penduduk ${POP} · Keluarga ${Math.round(POP/3.2)} · Rumah ${HN} · Fasilitas ${6+S.fas}</p><p>Pekerjaan ${S.kerja} · Pengangguran ${unemp()}%</p><p>Pemasukan/hari ${rp(inc())} · Pengeluaran/hari ${rp(exs())}</p><p>Bahagia ${S.bahagia|0}% · Pembangunan ${S.dev|0}% · Keluhan ${Math.round((100-S.bahagia)*.6+unemp()/4)}</p>
+<button onclick="A.bonus()">Bonus warga 30jt</button><button onclick="A.bantu()">Bantuan 20jt</button><button onclick="A.jalan()">Perbaiki jalan 25jt</button><button onclick="A.fas()">Bangun fasilitas 80jt</button><button class="d" onclick="A.sand()">+100jt (sandbox)</button><p><b>Riwayat</b></p><small>${S.log.slice(0,8).join('<br>')||'Belum ada transaksi'}</small>`,
+Pekerjaan:()=>`<p>Total ${S.kerja} pekerja · Pengangguran ${unemp()}%</p>${JB.map((j,i)=>`<p>${j}: ${Math.round(S.kerja*JW[i]/100)}</p>`).join('')}<button onclick="A.low()">Buka lowongan +8 (15jt)</button><button class="d" onclick="A.fire()">Berhentikan 5</button>`,
+Warga:()=>`<small>Populasi ${POP} (60 tampil di peta)</small>`+NP.slice(0,24).map(n=>`<p>${n.n} (${n.age}) · ${n.job}<br><small>${stat(n)} · ${rp(n.uang)} · 😊${n.sen}%</small></p>`).join(''),
+Toko:()=>`<p>Dompet <b>${rp(S.dompet)}</b></p>`+SH.map((s,i)=>`<p>${s[0]} <small>${s[2]}</small> ${rp(s[1])} <button class="o" onclick="A.buy(${i})">Beli</button></p>`).join(''),
+Inventaris:()=>`<p>Dompet <b>${rp(S.dompet)}</b></p>`+(Object.keys(S.inv).map(k=>`<p>${k} ×${S.inv[k]} <button class="o" onclick="A.use('${k}')">Pakai</button><button class="d" onclick="A.sell('${k}')">Jual 50%</button></p>`).join('')||'<p>Kosong. Beli di Toko (Pasar / Minimarket).</p>'),
+Misi:()=>MS.map((m,i)=>`<p>${S.misi[i]?'✅':'⬜'} ${m} <small>(+Rp500.000)</small></p>`).join('')+'<small>Misi harian reset tiap pagi.</small>',
+Peta:()=>`<canvas id="mb" width="300" height="300" style="width:100%;max-width:300px;border-radius:12px"></canvas><p><b>Navigasi GPS</b></p>`+L.map((l,i)=>`<button onclick="A.go(${i})">${l.n}</button>`).join(''),
+Profil:()=>`<p><b>${S.name}</b> · Lurah Desa Alcaraz (identitas virtual)</p><p>Dompet ${rp(S.dompet)} · Hari ke-${S.hari}</p><p>Warna baju:</p>${[0xff8f6b,0x5aa9e6,0x6cc07a,0xb388eb,0xffd166].map(c=>`<span class="sw" style="background:#${c.toString(16)}" onclick="A.shirt(${c})"></span>`).join('')}`,
+Pengaturan:()=>`<p>Sensitivitas kamera <input type="range" min=".4" max="2" step=".1" value="${cs}" oninput="cs=+this.value"></p><button onclick="setQ(0)">Grafik rendah</button><button onclick="setQ(1)">Grafik tinggi</button><p><button class="o" onclick="save()">Simpan</button><button onclick="load()">Muat</button><button class="d" onclick="resetG()">Reset game</button></p>`};
+const MN=Object.keys(V);function openMenu(){open('Menu',()=>`<div class="g">${MN.map((m,i)=>`<button onclick="openP(${i})">${m}</button>`).join('')}</div>`)}
+function openP(i){open(MN[i],V[MN[i]]);if(MN[i]=='Peta')setTimeout(()=>drawMap($('#mb')),0)}function openPeta(){openP(2)}
+function openInfo(){open('Info',()=>`<p><b>Kontrol:</b> joystick (WASD), seret layar = putar kamera, cubit = zoom, tombol Aksi (E) = bicara/masuk fasilitas.</p><p><b>Berfungsi:</b> dunia 3D ${HN} rumah, 60 NPC berjalan di jalan, siang-malam, cuaca, keuangan Lurah, pekerjaan, toko, inventaris, misi, peta+GPS, simpan otomatis.</p><p><b>Segera Hadir:</b> interior bisa dimasuki, dekorasi rumah, kendaraan, audio, kustomisasi rambut, pathfinding A*, genangan, multiplayer realtime Firebase untuk bermain bersama warga lain.</p>`)}
+function setQ(q){ren.setPixelRatio(q?Math.min(devicePixelRatio,1.5):1);sun.castShadow=!!q;toast(q?'Grafik tinggi':'Grafik rendah')}
+function interact(){if(pOpen||!near)return;const t=near;if(t.npc){cn=t.npc;open('Bicara: '+cn.n,()=>`<p>"Halo Pak/Bu Lurah! Saya ${cn.n}, ${cn.job}."<br><small>${stat(cn)}</small></p><button onclick="A.tanya()">Tanya kabar</button><button class="o" onclick="A.beri()">Beri bantuan Rp100rb</button><button class="d" onclick="closeP()">Pergi</button>`)}
+else{const n=t.l.n;if(n=='Balai Desa')openP(0);else if(n=='Pasar'||n=='Minimarket')openP(6);else toast('Interior '+n+': Segera Hadir')}}
+let near=null;
+/* ===== peta ===== */
+function drawMap(c){if(!c)return;const g=c.getContext('2d'),s=c.width,k=s/380,X=v=>(v+190)*k;g.fillStyle='#9fd88b';g.fillRect(0,0,s,s);g.strokeStyle='#8d96a6';g.lineWidth=8*k;RD.forEach(v=>{g.beginPath();g.moveTo(X(v),X(-170));g.lineTo(X(v),X(170));g.moveTo(X(-170),X(v));g.lineTo(X(170),X(v));g.stroke()});
+g.fillStyle='#f5c28b';HP.forEach(p=>g.fillRect(X(p[0])-3.5*k,X(p[1])-3.5*k,7*k,7*k));g.fillStyle='#e63946';L.forEach(l=>g.fillRect(X(l.x)-l.w/2*k,X(l.z)-l.d/2*k,l.w*k,l.d*k));
+g.fillStyle='#333';NP.forEach(n=>{if(n.o.visible)g.fillRect(X(n.o.position.x)-1,X(n.o.position.z)-1,2,2)});if(tgt>=0){g.fillStyle='#ff0';g.beginPath();g.arc(X(L[tgt].x),X(L[tgt].z),5,0,7);g.fill()}
+g.fillStyle='#1d4ed8';g.beginPath();g.arc(X(P.position.x),X(P.position.z),4,0,7);g.fill()}
+/* ===== simpan ===== */
+function save(q){try{S.px=P.position.x;S.pz=P.position.z;S.yaw=yaw;localStorage.setItem(KEY,JSON.stringify(S));if(!q)toast('Game tersimpan')}catch(e){if(!q)toast('Gagal menyimpan')}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d)return toast('Belum ada data');Object.assign(S,d);P.position.set(S.px,0,S.pz);P.body.material.color.set(S.shirt);yaw=S.yaw;toast('Data dimuat')}catch(e){toast('Gagal memuat')}}
+function resetG(){if(confirm('Hapus semua data game? Tindakan ini tidak bisa dibatalkan.')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}
+/* ===== mulai ===== */
+const SWC=[0xff8f6b,0x5aa9e6,0x6cc07a,0xb388eb,0xffd166];$('#sw').innerHTML=SWC.map(c=>`<span class="sw" style="background:#${c.toString(16)}" onclick="S.shirt=${c};P.body.material.color.set(${c})"></span>`).join('');
+try{if(localStorage.getItem(KEY))$('#cont').style.display=''}catch(e){}
+function startGame(c){if(c)load();else{S.name=($('#in').value||'Lurah').slice(0,14)}$('#st').style.display='none';started=1;$('#nm').textContent=S.name;camReset();setInterval(()=>save(1),20000);toast('Selamat datang, Pak/Bu Lurah!')}
+$('#ld').style.display='none';$('#sf').style.display='';
+/* ===== loop ===== */
+const cN=new THREE.Color(0x1b2540),cD=new THREE.Color(0xbfe6ff),cG=new THREE.Color(0x9aa5b1),tg=new THREE.Vector3();let last=performance.now(),acc=0,wt=0;
+function light(){const s=Math.max(0,Math.sin(Math.PI*(S.h-6)/12)),d=Math.min(1,s*2.5),k=[1,.7,.5][W];sky.copy(cN).lerp(cD,d);if(W)sky.lerp(cG,.2*W*d);scene.fog.color.copy(sky);sun.intensity=(.1+.9*s)*k;hemi.intensity=.3+.45*s;wm.emissiveIntensity=lm.emissiveIntensity=1-d;
+const a=Math.PI*(S.h-6)/12;sun.position.set(P.position.x+Math.cos(a)*50,25+Math.max(Math.sin(a),.2)*40,P.position.z+20);sun.target.position.copy(P.position)}
+function loop(now){requestAnimationFrame(loop);let dt=Math.min((now-last)/1000,.05);last=now;if(!started||pOpen)dt=0;
+if(dt){const kx=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0),ky=(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0);let ix=jx+kx,iy=jy+ky;const m=Math.hypot(ix,iy);if(m>1){ix/=m;iy/=m}
+const sy=Math.sin(yaw),cy=Math.cos(yaw),mx=-sy*iy+cy*ix,mz=-cy*iy-sy*ix,mm=Math.hypot(mx,mz),sp=(sprint||K.ShiftLeft)?9:5;
+if(mm>.05){P.position.x+=mx*sp*dt;P.position.z+=mz*sp*dt;const ta=Math.atan2(mx,mz);let df=ta-P.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));P.rotation.y+=df*Math.min(1,dt*12);ph+=dt*sp*1.6}
+clampP();
+for(const b of B){const dx=P.position.x-b.x,dz=P.position.z-b.z;if(Math.abs(dx)>b.w+2||Math.abs(dz)>b.d+2)continue;const ex=dx-cl(dx,-b.w,b.w),ez=dz-cl(dz,-b.d,b.d),dd=Math.hypot(ex,ez);if(dd<.7){if(dd<1e-4){P.position.x=b.x+b.w+.7}else{P.position.x+=ex/dd*(.7-dd);P.position.z+=ez/dd*(.7-dd)}}}
+if(jumpReq&&P.position.y<=.01)vy=10;jumpReq=0;vy-=30*dt;P.position.y=Math.max(0,P.position.y+vy*dt);if(P.position.y==0)vy=0;
+const sw=mm>.05?Math.sin(ph)*.7*Math.min(1,sp/6):0;P.legs[0].rotation.x=P.position.y>.05?.5:sw;P.legs[1].rotation.x=P.position.y>.05?-.5:-sw;P.body.position.y=1.55+Math.abs(Math.sin(ph))*.05*(mm>.05);
+S.h+=dt*.04;if(S.h>=24){S.h-=24;S.hari++;const n=inc()-exs();S.kas+=n;tx('Pemasukan–pengeluaran harian',n);S.bahagia=cl(S.bahagia+(S.dev-30)*.01-.3,0,100)}
+wt+=dt;if(wt>120){wt=0;if(Math.random()<.4)setW((Math.random()*3)|0)}
+npcUpd(dt);light();if(W==2){const a=rg.attributes.position.array;for(let i=1;i<a.length;i+=3){a[i]-=35*dt;if(a[i]<0)a[i]+=30}rg.attributes.position.needsUpdate=true;rain.position.set(P.position.x,0,P.position.z)}
+acc+=dt;if(acc>.3){acc=0;
+near=null;let bd=4.5;NP.forEach(n=>{if(!n.o.visible)return;const d=Math.hypot(n.o.position.x-P.position.x,n.o.position.z-P.position.z);if(d<bd){bd=d;near={npc:n}}});
+if(!near)for(const l of L){const d=Math.hypot(l.x-P.position.x,l.z-P.position.z);if(d<Math.max(l.w,l.d)/2+4&&!l.plaza){near={l};break}}
+const dB=i=>Math.hypot(L[i].x-P.position.x,L[i].z-P.position.z)<L[i].w/2+8,idx=n=>L.findIndex(l=>l.n==n);
+[[0,'Balai Desa'],[1,'Pasar'],[3,'Sekolah']].forEach(([mi,n])=>{if(!S.misi[mi]&&dB(idx(n))){S.misi[mi]=1}});
+const mi3=[0,1,2,3];
+if(!IN)$('#it').textContent=near?(near.npc?'Bicara':'Masuk'):'Aksi';
+$('#nm').textContent=S.name;$('#mn').textContent='Dompet '+rp(S.dompet);$('#kz').textContent='Kas '+rp(S.kas);$('#gp').textContent=tgt>=0?'➤ '+L[tgt].n+' '+Math.round(Math.hypot(L[tgt].x-P.position.x,L[tgt].z-P.position.z))+' m':'😊 '+(S.bahagia|0)+'%';
+$('#ck').textContent=`Hari ${S.hari} · ${tm()} · ${part()} · ${['☀️','☁️','🌧'][W]}`;drawMap($('#mm'));
+S.misi.forEach((v,i)=>{if(v==1){S.misi[i]=2;claimMissionOnce(i)}})}}
+/* kamera */
+const cp=cam.position,off=new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);
+off.set(Math.sin(yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);
+tg.set(P.position.x,P.position.y*.5+1.5,P.position.z);const want=tg.clone().add(off);want.y=Math.max(want.y,1.5);if(IN){want.x=cl(want.x,OX-IN.w+.7,OX+IN.w-.7);want.z=cl(want.z,OZ-IN.d+.7,OZ+IN.d-.7);want.y=cl(want.y,1.6,3.3)}cp.lerp(want,1-Math.exp(-9*(dt||.016)));cam.lookAt(tg.x,tg.y+(tilt?dist*Math.tan(tilt)*1.5:0),tg.z);
+if(dt==0&&!started){cp.set(30,25,40);cam.lookAt(0,0,0)}
+ren.render(scene,cam)}
+requestAnimationFrame(loop);
+/* ===== V16: kewargaan, lowongan, saran, interior ===== */
+Object.assign(S,{low:[],pel:[],saran:[],role:'Lurah',rumah:0,ktp:null,pjob:'',pgaji:0,pkartu:[],lid:1,cit:null,pinH:0,ld:null});
+const hash=s=>{let h=5381;for(const c of s)h=(h*33+c.charCodeAt(0))>>>0;return h},emp=n=>n.low>0,ad18=()=>NP.filter(n=>n.age>=18&&n.age<=60),unp=()=>{const a=ad18();return a.length?Math.round(a.filter(n=>!emp(n)).length/a.length*100):0},rk=()=>S.kerja=NP.filter(emp).length;
+const JG=[100,150,200,350,250,200,100,150,120,100,250,130].map(v=>v*1000),PUJ={Petani:2e4,Pedagang:4e4,'Karyawan Toko':3e4,Pengusaha:5e4},SY=j=>`Syarat: KTP, usia 18–60, pelatihan ${j} (Rp1jt dari kas) → Kartu ${j}`;
+NP.forEach((n,i)=>{n.job=n.age<18?'Pelajar':'Pengangguran';n.gaji=0;n.kartu=[];n.low=0;n.rumah=i*5+3;n.nik='3375'+String(1e11+(i*734289113+17)%9e11).padStart(12,'0')});
+const _st=stat;stat=n=>!emp(n)&&n.age>=18&&S.h>=7&&S.h<17?'Mencari kerja':_st(n);
+const _sv=save;save=function(q){S.cit=NP.map(n=>[n.job,n.gaji,n.uang,n.sen,n.kartu,n.low]);_sv(q)};
+const _ld=load;load=function(){_ld();if(S.cit)NP.forEach((n,i)=>{const c=S.cit[i];if(c){n.job=c[0];n.gaji=c[1];n.uang=c[2];n.sen=c[3];n.kartu=c[4];n.low=c[5]}});rk()};
+function addS(d,t,x){if(!S.saran.some(s=>s.teks==x&&s.st=='Baru'))S.saran.push({id:S.lid++,dari:d,tipe:t,teks:x,st:'Baru',h:S.hari})}
+function hourTick(){if(!started||!S.low.length||S.pel.length>30)return;let nw=0;NP.forEach((n,i)=>{if(emp(n)||n.age<18||n.age>60||Math.random()>.3||S.pel.some(p=>p.c==i))return;const op=S.low.filter(l=>l.kuota>NP.filter(m=>m.low==l.id).length+S.pel.filter(p=>p.l==l.id).length);if(!op.length)return;S.pel.push({c:i,l:Pk(op).id});nw++});if(nw)toast(nw+' pelamar baru (menu Pekerjaan)')}
+function dayTick(){let g=0,pj=0,pu=0,ls=0,td=0;
+NP.forEach(n=>{if(emp(n)){g+=n.gaji;n.uang+=n.gaji;const t=Math.round(n.gaji*.1);n.uang-=t;pj+=t;pu+=PUJ[n.job]||1e4;n.sen=Math.min(100,n.sen+2)}else if(n.age>=18)n.sen=Math.max(0,n.sen-2);
+n.uang=Math.max(0,n.uang-4e4);if(n.uang>=3e4){n.uang-=3e4;ls+=3e4}else{td++;n.sen=Math.max(0,n.sen-3)}});
+if(S.role=='Warga'&&S.pjob){g+=S.pgaji;S.dompet+=S.pgaji}if(S.role=='Warga')S.dompet=Math.max(0,S.dompet-3e4);
+const fs=S.fas*2e5;S.kas+=pj+pu+ls+fs-g;[['Gaji pegawai',-g],['Pajak penghasilan',pj],['Pajak usaha',pu],['Bayar listrik warga',ls],['Hasil fasilitas desa',fs]].forEach(([t,a])=>a&&tx(t,a));
+rk();S.bahagia=NP.reduce((a,n)=>a+n.sen,0)/NP.length;S.ld={g,pj,pu,ls,fs};
+S.pel=S.pel.filter(p=>{if(p.c!=-1)return true;const l=S.low.find(x=>x.id==p.l);if(l&&!S.pjob&&Math.random()<.75){S.pjob=l.job;S.pgaji=l.gaji;S.pkartu.push('Kartu '+l.job);toast('Lamaranmu diterima: '+l.job)}else toast('Lamaranmu ditolak');return false});
+if(td>=3)addS('Warga','masalah',td+' warga tidak mampu bayar listrik. Mohon subsidi atau lowongan kerja.');if(unp()>50)addS('Warga','masalah','Banyak pengangguran. Mohon buka lowongan kerja.');if(S.bahagia<40)addS('Warga','kritik','Warga merasa kurang diperhatikan.');if(S.kas<0)toast('⚠️ Kas desa defisit!')}
+const _nu=npcUpd;let lh=-1,ld=0;npcUpd=function(dt){_nu(dt);const hh=S.h|0;if(hh!=lh){lh=hh;hourTick()}if(S.hari!=ld){if(ld)dayTick();ld=S.hari}};
+const cnt=l=>NP.filter(n=>n.low==l.id).length;
+Object.assign(A,{
+bonus(){if(spend(3e7,'Bonus warga')){NP.forEach(n=>{n.uang+=5e5;n.sen=Math.min(100,n.sen+4)})}draw()},
+bantu(){if(spend(18e6,'Bantuan warga')){NP.forEach(n=>{n.uang+=3e5;n.sen=Math.min(100,n.sen+2)})}draw()},
+fas(){if(spend(8e7,'Bangun fasilitas')){S.fas++;S.dev=Math.min(100,S.dev+4);toast('Fasilitas baru: +Rp200rb/hari ke kas')}draw()},
+inj(){S.kas+=1e8;tx('Suntikan dari kantong pribadi',1e8,'pribadi');draw()},
+bw(i){if(spend(1e6,'Bantuan '+NP[i].n)){NP[i].uang+=1e6;NP[i].sen=Math.min(100,NP[i].sen+5)}draw()},
+buka(i){const j=JB[i];if(S.low.some(l=>l.job==j))return toast('Lowongan sudah ada');S.low.push({id:S.lid++,job:j,kuota:3,gaji:JG[i]});toast('Lowongan '+j+' dibuka. '+SY(j));draw()},
+kq(id,d){const l=S.low.find(x=>x.id==id);l.kuota=Math.max(1,l.kuota+d);draw()},gj(id,d){const l=S.low.find(x=>x.id==id);l.gaji=Math.max(5e4,l.gaji+d);draw()},
+tut(id){S.low=S.low.filter(l=>l.id!=id);S.pel=S.pel.filter(p=>p.l!=id);draw()},
+terima(i){const p=S.pel[i],l=S.low.find(x=>x.id==p.l);if(cnt(l)>=l.kuota)return toast('Kuota penuh');if(!spend(1e6,'Pelatihan '+l.job))return;if(p.c>=0){const n=NP[p.c];n.job=l.job;n.gaji=l.gaji;n.kartu.push('Kartu '+l.job);n.low=l.id;toast(n.n+' kini '+l.job)}S.pel.splice(i,1);rk();draw()},
+tolak(i){S.pel.splice(i,1);draw()},
+lamar(id){if(S.pjob)return toast('Kamu sudah bekerja');if(S.pel.some(p=>p.c==-1))return toast('Lamaran masih menunggu');S.pel.push({c:-1,l:id});toast('Lamaran dikirim, keputusan besok');draw()},
+kirim(t){const v=($('#sg').value||'').trim();if(!v)return toast('Tulis dulu isinya');S.saran.push({id:S.lid++,dari:S.name,tipe:t,teks:v.slice(0,200),st:'Baru',h:S.hari});toast('Terkirim ke Lurah');draw()},
+ss(id,st){S.saran.find(s=>s.id==id).st=st;draw()},
+salin(){const t=S.saran.filter(s=>s.st=='Direncanakan').map(s=>`#${s.id} [${s.tipe}] ${s.teks}`).join('\n')||'(kosong)';try{navigator.clipboard.writeText(t).then(()=>toast('Disalin'),()=>toast('Gagal menyalin'))}catch(e){toast('Gagal menyalin')}}});
+V.Keuangan=()=>{if(S.role!='Lurah')return'<p>Khusus Lurah.</p>';const d=S.ld||{g:0,pj:0,pu:0,ls:0,fs:0};return `<p>Kas desa <b>${rp(S.kas)}</b>${S.kas<0?' ⚠️ defisit':''}</p><p>Dompet pribadi ${rp(S.dompet)}</p><p>Warga ${NP.length} · Bekerja ${S.kerja} · Dewasa menganggur ${unp()}% · Fasilitas ${6+S.fas}</p><p>Bahagia ${S.bahagia|0}% · Pembangunan ${S.dev|0}%</p><p><small>Hari terakhir: gaji −${rp(d.g)}, pajak penghasilan +${rp(d.pj)}, pajak usaha +${rp(d.pu)}, listrik +${rp(d.ls)}, fasilitas +${rp(d.fs)}</small></p><button onclick="A.bonus()">Bonus warga 30jt</button><button onclick="A.bantu()">Bantuan 18jt</button><button onclick="A.jalan()">Perbaiki jalan 25jt</button><button onclick="A.fas()">Bangun fasilitas 80jt</button><button class="d" onclick="A.inj()">Suntik kas 100jt dari pribadi</button><p><b>Riwayat</b></p><small>${S.log.slice(0,10).join('<br>')||'Belum ada transaksi'}</small>`};
+V.Warga=()=>{if(S.role!='Lurah')return'<p>Khusus Lurah.</p>';return `<p>Warga ${NP.length} · Bekerja ${S.kerja} · Bahagia rata-rata ${S.bahagia|0}%</p>`+NP.map((n,i)=>`<p><b>${n.n}</b> (${n.age}) · NIK ${n.nik}<br><small>Rumah No.${n.rumah+1} · ${n.job}${n.gaji?' '+rp(n.gaji)+'/hari':''} · ${n.kartu.join(', ')||'belum punya kartu profesi'}<br>${stat(n)} · Uang ${rp(n.uang)} · 😊${n.sen}%${n.uang<3e4?' · ⚠️ listrik':''}</small> <button class="o" onclick="A.bw(${i})">Bantu 1jt</button></p>`).join('')};
+V.Pekerjaan=()=>{const lur=S.role=='Lurah';let h=`<p>Dewasa menganggur ${unp()}% · Pekerja ${S.kerja}</p>`;
+if(!lur)return h+`<p>Pekerjaanmu: <b>${S.pjob||'Belum bekerja'}</b>${S.pgaji?' ('+rp(S.pgaji)+'/hari)':''}</p>`+(S.pel.some(p=>p.c==-1)?'<p>Lamaran menunggu keputusan (besok).</p>':'')+(S.low.map(l=>`<p><b>${l.job}</b> ${rp(l.gaji)}/hari · sisa ${l.kuota-cnt(l)}<br><small>${SY(l.job)}</small> <button class="o" onclick="A.lamar(${l.id})">Lamar</button></p>`).join('')||'<p>Belum ada lowongan dari Lurah.</p>');
+return h+'<p><b>Lowongan aktif</b></p>'+(S.low.map(l=>`<p><b>${l.job}</b> ${cnt(l)}/${l.kuota} · ${rp(l.gaji)}/hari<br><button onclick="A.kq(${l.id},1)">Kuota +</button><button onclick="A.kq(${l.id},-1)">Kuota −</button><button onclick="A.gj(${l.id},5e4)">Gaji +50rb</button><button onclick="A.gj(${l.id},-5e4)">Gaji −50rb</button><button class="d" onclick="A.tut(${l.id})">Tutup</button></p>`).join('')||'<p>Belum ada. Warga masih menganggur semua.</p>')+'<p><b>Pelamar</b></p>'+(S.pel.map((p,i)=>{const n=NP[p.c],l=S.low.find(x=>x.id==p.l);return n&&l?`<p>${n.n} (${n.age}) → ${l.job}<br><button class="o" onclick="A.terima(${i})">Terima + pelatihan 1jt</button><button class="d" onclick="A.tolak(${i})">Tolak</button></p>`:''}).join('')||'<p>Belum ada pelamar.</p>')+'<p><b>Buka lowongan</b><br><small>Syarat: KTP, usia 18–60, pelatihan → Kartu Profesi</small></p>'+JB.map((j,i)=>`<button onclick="A.buka(${i})">${j}</button>`).join('')};
+V.Saran=()=>{const ls=S.role=='Warga'?S.saran.filter(s=>s.dari==S.name):S.saran,lur=S.role=='Lurah';return `<textarea id="sg" placeholder="Tulis saran, kritik, atau masalah…" style="width:100%;height:70px;user-select:text;-webkit-user-select:text;touch-action:auto;border-radius:10px;padding:6px;font:inherit"></textarea><button class="o" onclick="A.kirim('saran')">Kirim saran</button><button onclick="A.kirim('kritik')">Kirim kritik</button><button class="d" onclick="A.kirim('masalah')">Lapor masalah</button><p><b>${lur?'Kotak masuk Lurah':'Kiriman saya'}</b></p>`+(ls.slice().reverse().slice(0,15).map(s=>`<p>#${s.id} [${s.tipe}] <b>${s.dari}</b>: ${s.teks}<br><small>Status: ${s.st}</small>${lur?`<br><button class="o" onclick="A.ss(${s.id},'Direncanakan')">Rencana update</button><button onclick="A.ss(${s.id},'Selesai')">Selesai</button><button class="d" onclick="A.ss(${s.id},'Ditolak')">Tolak</button>`:''}</p>`).join('')||'<p>Belum ada.</p>')+(lur?'<button onclick="A.salin()">Salin rencana update</button>':'')};
+V.KTP=()=>S.ktp?`<div style="background:linear-gradient(135deg,#bfe6ff,#d8f2c9);color:#2d3a4f;border-radius:14px;padding:12px"><b>KARTU TANDA PENDUDUK</b><br><small>Desa Alcaraz · identitas virtual, bukan dokumen resmi</small><p>NIK ${S.ktp.nik}<br>Nama ${S.name}<br>Peran ${S.role}${S.kode?' · Kode '+S.kode:''}<br>Alamat Rumah No. ${S.rumah+1}<br>Pekerjaan ${S.pjob||(S.role=='Lurah'?'Lurah':'Belum bekerja')}<br>Kartu profesi ${S.pkartu.join(', ')||'-'}</p></div>`:'<p>Belum ada KTP.</p>';
+openP=function(x){const n=typeof x=='number'?MN[x]:x;if(!V[n])return;open(n,V[n]);if(n=='Peta')setTimeout(()=>drawMap($('#mb')),0)};openPeta=()=>openP('Peta');
+const ML=['Profil','KTP','Peta','Keuangan','Warga','Pekerjaan','Toko','Inventaris','Misi','Saran','Pengaturan'],MW=ML.filter(m=>m!='Keuangan'&&m!='Warga');
+openMenu=function(){open('Menu',()=>`<div class="g">${(S.role=='Warga'?MW:ML).map(m=>`<button onclick="openP('${m}')">${m}${m=='Saran'&&S.role=='Lurah'?' ('+S.saran.filter(s=>s.st=='Baru').length+')':''}</button>`).join('')}</div>`)};
+/* login */
+let ROLE='Lurah';function setR(r){ROLE=r;$('#rl').textContent='Peran: '+r}
+function login(){const nm=($('#in').value||'').trim().slice(0,14),pin=$('#pin').value;if(!nm||!/^\d{4,6}$/.test(pin))return toast('Isi nama dan PIN 4–6 angka');let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}const h=hash(nm+pin);
+if(d&&d.pinH){if(d.pinH!=h||d.name!=nm)return toast('Nama atau PIN salah');startGame(1)}
+else{S.name=nm;S.pinH=h;S.role=ROLE;let bi=0,bd=1e9;const fr=HP.map((_,i)=>i).filter(i=>i%5!=3);fr.forEach(i=>{const dd=Math.hypot(HP[i][0]+20,HP[i][1]+22);if(dd<bd){bd=dd;bi=i}});if(ROLE=='Warga')bi=Pk(fr);
+S.rumah=bi;S.ktp={nik:'3375'+String(1e11+(hash(nm)*97)%9e11).padStart(12,'0')};S.dompet=ROLE=='Lurah'?1e15:2e6;S.px=HP[bi][0];S.pz=HP[bi][1]+5.5;P.position.set(S.px,0,S.pz);startGame(0);setTimeout(()=>openP('KTP'),700)}}
+/* interior */
+const OX=1000,OZ=1000,ROOMS={};let IN=null,SV=null;
+function bx(g,x,y,z,w,h,d,c){const m=new THREE.Mesh(gB,M(c));m.scale.set(w,h,d);m.position.set(x,y+h/2,z);m.castShadow=m.receiveShadow=true;g.add(m);return m}
+const RS={rumah:[9,7,0xe8c9a0,0xf6e7cb],balai:[12,9,0xd9c8a9,0xfff1c9],sekolah:[12,9,0xc9d8e8,0xdff0ff],puskesmas:[12,9,0xe8f3f1,0xffffff],pasar:[12,9,0xd8c3a5,0xffe0b2]};
+function mkRoom(t){const [hw,hd,fc,wc]=RS[t],g=new THREE.Group(),il=[];bx(g,0,-.2,0,hw*2,.2,hd*2,fc);bx(g,0,0,-hd,hw*2,3.5,.4,wc);bx(g,-hw,0,0,.4,3.5,hd*2,wc);bx(g,hw,0,0,.4,3.5,hd*2,wc);bx(g,0,0,hd,hw*2,1,.4,wc);
+for(const k of[-1,1]){const q=new THREE.Mesh(gB,wm);q.scale.set(2.4,1.4,.1);q.position.set(k*hw*.5,2,-hd+.25);g.add(q)}
+const f=(x,z,w,h,d,c,nm,act)=>{bx(g,x,0,z,w,h,d,c);if(act)il.push({x,z,n:nm,fn:act})};il.push({x:0,z:hd-1,n:'Keluar',fn:exitR});
+if(t=='rumah'){f(-6,-4.5,3,.9,4.5,0x9bb7ff,'Kasur',()=>{if(S.h>=19){S.h=29.99;toast('Tidur… selamat pagi!')}else if(S.h<5){S.h=6;toast('Selamat pagi!')}else toast('Belum waktunya tidur (setelah 19.00)')});f(6.5,-6,2.5,3,1.2,0x8d6e63,'Lemari',()=>openP('Inventaris'));f(-5,3,4,1,1.6,0xff8f6b);f(-5,.5,2.4,.8,1.4,0xb08968);f(5,5,4,1,1.2,0xdddddd,'Dapur',()=>toast('Memasak: Segera Hadir'));f(7,1,1,1.4,1,0x6cc07a);bx(g,0,0,0,5,.05,3,0xffd6a5)}
+if(t=='balai'){f(0,-6,4,1,1.8,0x8d6e63,'Meja Lurah',()=>S.role=='Lurah'?openP('Keuangan'):toast('Khusus Lurah'));bx(g,0,1,-6.2,1,.7,.1,0x222222);for(const k of[-1,0,1])f(-10.5,k*3,1.2,2.5,2,0x9aa5b1);f(5,1,7,.9,2.4,0xb08968);f(-6,4,6,1.1,1.2,0xe9c46a,'Loket Pelayanan',()=>openP('KTP'));f(9,6,1.4,1.6,1.4,0xe63946,'Kotak Saran',()=>openP('Saran'));f(-8,-8.4,5,2.6,.3,0x6d597a,'Papan Lowongan',()=>openP('Pekerjaan'))}
+if(t=='sekolah'){for(let r=0;r<3;r++)for(let c=0;c<4;c++)f(-7.5+c*5,-1+r*3.5,2,.8,1.2,0xc9a66b);f(0,-8.4,7,2.2,.2,0x2a6f4f,'Papan Tulis',()=>toast('Pelajaran hari ini: Matematika'));f(0,-6,3,.9,1.4,0xb08968);f(10.5,-2,1.4,3,6,0x8d6e63,'Perpustakaan',()=>toast('Perpustakaan: konten Segera Hadir'))}
+if(t=='puskesmas'){f(-6,3,6,1.1,1.2,0xffffff,'Pendaftaran',()=>toast('Pendaftaran pasien: Segera Hadir'));f(5,4,1.2,.8,5,0x5aa9e6);for(const x of[-8,8])f(x,-6,3,.8,4.5,0xffffff,'Periksa',()=>{S.bahagia=Math.min(100,S.bahagia+1);toast('Pemeriksaan: kamu sehat!')})}
+if(t=='pasar'){for(let k=0;k<4;k++)f(-9+k*5,-5,3,2,1.2,[0xf4a261,0x90be6d,0xf9c74f,0xf94144][k],'Dagangan',()=>openP('Toko'));f(6,5,4,1,1.4,0xe9c46a,'Kasir',()=>openP('Toko'))}
+const lt=new THREE.PointLight(0xfff0d0,.9,60);lt.position.set(0,7,0);g.add(lt);g.position.set(OX,0,OZ);scene.add(g);return ROOMS[t]={g,hw,hd,il}}
+function enter(t,ti){const r=ROOMS[t]||mkRoom(t);SV={x:P.position.x,z:P.position.z,m:mode,p:pitch,d:dist};IN={t,w:r.hw,d:r.hd,il:r.il};r.g.visible=true;P.position.set(OX,0,OZ+r.hd-3);mode=1;pitch=.22;dist=7;yaw=0;rain.visible=false;cam.position.set(OX,3,OZ+r.hd-1);toast('Masuk: '+ti)}
+function exitR(){if(!IN)return;ROOMS[IN.t].g.visible=false;P.position.set(SV.x,0,SV.z);pitch=SV.p;dist=SV.d;mode=SV.m;IN=null;rain.visible=W==2;cam.position.set(SV.x,10,SV.z+10);toast('Keluar')}
+function clampP(){if(IN){P.position.x=cl(P.position.x,OX-IN.w+.8,OX+IN.w-.8);P.position.z=cl(P.position.z,OZ-IN.d+.8,OZ+IN.d-.8)}else{P.position.x=cl(P.position.x,-175,175);P.position.z=cl(P.position.z,-175,175)}}
+const _it=interact;interact=function(){if(pOpen)return;
+if(IN){const d=o=>Math.hypot(o.x+OX-P.position.x,o.z+OZ-P.position.z),t=IN.il.filter(o=>d(o)<3.2).sort((a,b)=>d(a)-d(b))[0];if(t)t.fn();else toast('Dekati benda lalu tekan Aksi');return}
+if(near&&near.npc)return _it();
+if(near&&near.l){const T={'Balai Desa':'balai','Sekolah':'sekolah','Puskesmas':'puskesmas','Pasar':'pasar','Minimarket':'pasar'}[near.l.n];if(T)return enter(T,near.l.n)}
+let bi=-1,bd=6.5;HP.forEach((p,i)=>{const d=Math.hypot(p[0]-P.position.x,p[1]-P.position.z);if(d<bd){bd=d;bi=i}});
+if(bi<0)return toast('Tidak ada yang bisa diakses di sini');if(bi==S.rumah)enter('rumah','Rumah No.'+(bi+1));else toast('Rumah No.'+(bi+1)+' milik warga: privasi, tidak bisa dimasuki')};
+/* ===== V17: kebutuhan, aktivitas, interior realistis ===== */
+const N=()=>S.nd||(S.nd={lapar:80,energi:80,bersih:80,hibur:70}),nd=(k,v)=>{N()[k]=cl(N()[k]+v,0,100)},SK=()=>S.sk||(S.sk={baca:0,belajar:0,kerja:0});
+const FD={'Nasi Bungkus':[35,0],'Masakan Rumah':[55,5],'Air Mineral':[3,6],'Es Teh':[6,8]};let MA=[];
+function menu(t,acts){MA=acts.map(a=>a[1]);open(t,()=>acts.map((a,i)=>`<button onclick="closeP();MA[${i}]()">${a[0]}</button>`).join('')+'<button class="d" onclick="closeP()">Batal</button>')}
+function doAct(l,sec,fx){pOpen=1;cur=null;const p=$('#pn');p.innerHTML=`<div class="bx"><b class="tt">${l}…</b><div style="height:10px;background:#0002;border-radius:6px;margin-top:12px"><div id="pb" style="height:100%;width:0;background:var(--ok);border-radius:6px;transition:width ${sec}s linear"></div></div></div>`;p.style.display='flex';setTimeout(()=>{const b=$('#pb');if(b)b.style.width='100%'},40);setTimeout(()=>{closeP();fx();toast(l+' selesai')},sec*1000)}
+function eat(){const it=Object.keys(S.inv).filter(k=>FD[k]);if(!it.length)return toast('Belum ada makanan: masak di kompor atau beli di Pasar');menu('Makan apa?',it.map(k=>[k+' ×'+S.inv[k],()=>doAct('Makan '+k,3,()=>{S.inv[k]--;if(!S.inv[k])delete S.inv[k];nd('lapar',FD[k][0]);nd('energi',FD[k][1])})]))}
+const L1=n=>S.role=='Lurah'?openP(n):toast('Khusus Lurah');
+const AC={tidur:[['Tidur nyenyak (8 jam)',()=>doAct('Tidur',6,()=>{S.h+=8;N().energi=100;nd('lapar',-15)})],['Tidur siang (1 jam)',()=>doAct('Tidur siang',3,()=>{S.h+=1;nd('energi',15)})]],
+duduk:[['Duduk santai',()=>doAct('Duduk santai',3,()=>{nd('hibur',10);nd('energi',8)})]],tv:[['Nonton TV',()=>doAct('Nonton TV',5,()=>{S.h+=1;nd('hibur',30);nd('energi',-3)})]],
+buku:[['Baca buku',()=>doAct('Membaca',4,()=>{SK().baca++;S.h+=.5;nd('hibur',12)})]],mandi:[['Mandi',()=>doAct('Mandi',4,()=>{N().bersih=100;nd('hibur',3)})]],
+masak:[['Masak (Rp15.000)',()=>{if(S.dompet<15000)return toast('Uang tidak cukup');doAct('Memasak',5,()=>{S.dompet-=15000;S.inv['Masakan Rumah']=(S.inv['Masakan Rumah']||0)+1;nd('hibur',4)})}]],
+komp:[['Cari lowongan',()=>openP('Pekerjaan')],['Kirim saran / masalah',()=>openP('Saran')],['Lihat KTP',()=>openP('KTP')],['Main game',()=>doAct('Main game',5,()=>{S.h+=1;nd('hibur',28);nd('energi',-6)})]],
+tanam:[['Siram tanaman',()=>doAct('Menyiram',2,()=>nd('hibur',3))]],belajar:[['Belajar',()=>doAct('Belajar',4,()=>{SK().belajar++;S.h+=1;nd('hibur',-4);nd('energi',-6)})]],
+lemari:[['Ganti baju',()=>menu('Warna baju',[['Oranye',0xff8f6b],['Biru',0x5aa9e6],['Hijau',0x6cc07a],['Ungu',0xb388eb],['Kuning',0xffd166]].map(c=>[c[0],()=>{S.shirt=c[1];P.body.material.color.set(c[1])}]))],['Inventaris',()=>openP('Inventaris')]],
+kerja:[['Absen & kerja shift',()=>{if(S.role=='Lurah')return toast('Lurah bekerja lewat meja Lurah');if(!S.pjob)return toast('Kamu belum bekerja. Cek Papan Lowongan');if(S.shift)return toast('Shift hari ini sudah selesai');if(N().energi<10)return toast('Terlalu lelah, tidur dulu');doAct('Bekerja: '+S.pjob,7,()=>{S.shift=1;S.h+=4;SK().kerja++;S.dompet+=Math.round(S.pgaji*.2);nd('lapar',-15);nd('energi',-25);nd('hibur',-8)})}]]};
+const tvm=M(0x6ab0ff,{emissive:0x2255aa,emissiveIntensity:.9}),lampM=M(0xffe08a,{emissive:0xffc857,emissiveIntensity:.8});
+function ftex(c,t){const k=document.createElement('canvas');k.width=k.height=128;const x=k.getContext('2d');x.fillStyle='#'+c.toString(16).padStart(6,'0');x.fillRect(0,0,128,128);x.strokeStyle='#0003';x.lineWidth=2;if(t=='rumah'){for(let i=0;i<128;i+=21){x.strokeRect(0,i,128,21);x.beginPath();x.moveTo(i*3%128,i);x.lineTo(i*3%128,i+21);x.stroke()}}else for(let i=0;i<=128;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i,128);x.moveTo(0,i);x.lineTo(128,i);x.stroke()}const T=new THREE.CanvasTexture(k);T.wrapS=T.wrapT=THREE.RepeatWrapping;T.repeat.set(5,4);return T}
+RS.rumah=[10,8,0xd9a066,0xf6e7cb];RS.balai[2]=0xcfd8dc;RS.sekolah[2]=0xdfe9d2;RS.puskesmas[2]=0xcdeae6;RS.pasar[2]=0xcbb89a;
+const BUILD={
+rumah:(m,gl,ob,seat,plant)=>{m(-7,0,-5.7,4,.55,5.5,0x8d6e63);m(-7,.55,-5.5,3.7,.35,5,0xcfe0ff);m(-8.1,.9,-7.6,1.4,.3,.9,0xffffff);m(-5.9,.9,-7.6,1.4,.3,.9,0xffffff);m(-7,.9,-4.5,3.7,.2,2.8,0x5aa9e6);m(-7,0,-8.1,4.2,1.7,.3,0x6b4f3a);ob(-7,-5.5,'Kasur',AC.tidur);
+m(-4.3,0,-7.4,1,.9,1,0xa9825f);gl(-4.3,1.3,-7.4,.5,.7,.5,lampM);ob(-4.3,-7.4,'Lampu tidur',[['Nyalakan / matikan',()=>{lampM.emissiveIntensity=lampM.emissiveIntensity>.1?0:.8}]]);
+m(-9.4,0,-1.9,1.2,3,3,0x8d6e63);m(-8.78,0,-1.9,.05,3,.05,0x3d2b1f);ob(-9.4,-1.9,'Lemari',AC.lemari);
+m(5,0,-5.8,.3,3.6,4.5,0xe9eef2);m(9,0,-7.2,1,.7,1.2,0xffffff);m(9,.7,-7.6,1,.8,.4,0xffffff);ob(9,-7.2,'Toilet',[['Pakai toilet',()=>doAct('Ke toilet',2,()=>nd('bersih',-2))]]);
+m(8.6,0,-4.2,2.2,.1,2.2,0xbfe6ff);m(9.7,0,-4.2,.1,3,2.2,0xd6f0ff);ob(8.6,-4.2,'Shower',AC.mandi);m(6.3,0,-7.6,1.6,.9,.9,0xffffff);ob(6.3,-7.6,'Wastafel',[['Sikat gigi & cuci muka',()=>doAct('Bersih-bersih',2,()=>nd('bersih',15))]]);
+m(2.5,0,-7,3.2,.9,1.4,0xa9825f);m(2.5,.9,-7.3,1.2,.8,.1,0x222222);m(2.5,.9,-6.8,1.4,.05,.6,0x333333);seat(2.5,-5.6,0x5aa9e6);ob(2.5,-6.4,'Komputer',AC.komp);
+m(-6,0,3.2,6,.03,3.8,0xffd6a5);m(-6,0,1.4,3.6,.7,.8,0x6b4f3a);m(-6,.7,1.4,3,1.7,.2,0x111111);gl(-6,1.6,1.52,2.7,1.5,.05,tvm);ob(-6,1.4,'Televisi',AC.tv);
+m(-6,0,5.4,5,.6,1.8,0xff8f6b);m(-6,.6,6.1,5,1.1,.4,0xe97a55);m(-8.3,.6,5.4,.5,.6,1.8,0xe97a55);m(-3.7,.6,5.4,.5,.6,1.8,0xe97a55);ob(-6,5.4,'Sofa',AC.duduk);
+m(-6,0,3.4,2.4,.5,1.2,0xb08968);ob(-6,3.4,'Meja kopi',[['Ngopi santai (Rp5.000)',()=>{if(S.dompet<5e3)return toast('Uang tidak cukup');doAct('Ngopi',3,()=>{S.dompet-=5e3;nd('hibur',10);nd('energi',6)})}]]);
+m(-9.4,0,4.4,1,3,3.2,0x8d6e63);[0xe63946,0x457b9d,0xf4a261,0x2a9d8f,0xb56576].forEach((c,i)=>m(-8.85,.4+i*.55,4.4,.05,.4,2.8,c));ob(-9.4,4.4,'Rak buku',AC.buku);plant(-9.3,7.2);plant(.8,7.2);
+m(9.3,0,3,1.4,.95,6.4,0xf1f1f1);m(9.3,.95,4.6,1.4,.06,1.6,0x333333);m(9.3,1.01,4.6,.5,.4,.5,0xb0b7c0);ob(9.3,4.6,'Kompor',AC.masak);m(9.3,.95,1.8,1.4,.12,1.3,0x9bd1ef);ob(9.3,1.8,'Wastafel dapur',[['Minum air putih',()=>doAct('Minum',2,()=>nd('energi',3))]]);
+m(9.3,0,7.2,1.4,2.8,1.4,0xdde6ee);m(8.58,1.5,7.2,.05,.1,.6,0x666666);ob(9.3,7.2,'Kulkas',[['Ambil makanan',eat]]);m(4,0,4.6,3.2,.9,2,0xb08968);seat(3,6.2,0xc9a66b);seat(5,6.2,0xc9a66b);ob(4,4.6,'Meja makan',[['Makan',eat]]);m(9.3,1.9,3,1,.9,6.4,0xe9e4da);m(4,.9,4.6,.9,.12,.6,0xffd166);m(-1.2,0,6.8,.3,2.2,.3,0x555555);gl(-1.2,2.4,6.8,.9,.5,.9,lampM2);ob(-1.2,6.8,'Lampu berdiri',[['Nyalakan / matikan lampu',()=>{lampM2.emissiveIntensity=lampM2.emissiveIntensity>.1?0:.9}]]);m(-9.3,0,.8,1.2,.7,1.2,0xc9a66b);ob(-9.3,.8,'Keranjang baju',[['Cuci baju',()=>doAct('Mencuci baju',4,()=>nd('bersih',8))]])},
+balai:(m,gl,ob,seat,plant)=>{m(0,0,-6.5,5,1,1.8,0x8d6e63);m(0,1,-6.8,1.2,.8,.1,0x222222);m(1.8,1,-6.4,.8,.1,.5,0xffffff);seat(0,-5,0x6d597a);ob(0,-6.5,'Meja Lurah',[['Dashboard Keuangan',()=>L1('Keuangan')],['Pantau Warga',()=>L1('Warga')],['Kelola Lowongan',()=>L1('Pekerjaan')]]);
+for(let i=0;i<3;i++){m(-11.2,0,-4+i*2.4,1.2,2.6,2,0x9aa5b1);m(-10.6,.5,-4+i*2.4,.05,.1,.5,0x444444)}ob(-11.2,-2.8,'Lemari arsip',[['Arsip keuangan',()=>L1('Keuangan')],['Ajukan surat domisili',()=>doAct('Mengurus surat',4,()=>nd('hibur',3))]]);
+m(5,0,1,7,.9,2.4,0xb08968);for(let i=0;i<3;i++)seat(3+i*2,3.2,0xc9a66b);ob(5,1,'Meja rapat',[['Adakan / hadiri rapat',()=>{if(S.role!='Lurah')return doAct('Menghadiri rapat',4,()=>nd('hibur',5));if(S.rapat==S.hari)return toast('Rapat hari ini sudah dilakukan');doAct('Rapat warga',5,()=>{S.rapat=S.hari;NP.forEach(n=>n.sen=Math.min(100,n.sen+2))})}]]);
+m(-6,0,4,6,1.1,1.2,0xe9c46a);ob(-6,4,'Loket Pelayanan',[['Lihat KTP',()=>openP('KTP')],['Ajukan surat domisili',()=>doAct('Mengurus surat',4,()=>nd('hibur',3))]]);m(9,0,6,1.4,1.6,1.4,0xe63946);ob(9,6,'Kotak Saran',[['Buka Kotak Saran',()=>openP('Saran')]]);
+m(-8,.4,-8.6,5,2.6,.2,0x6d597a);ob(-8,-8.6,'Papan Lowongan',[['Lihat lowongan',()=>openP('Pekerjaan')]]);m(8,.4,-8.6,4,2.6,.2,0x2a6f4f);ob(8,-8.6,'Pengumuman',[['Baca pengumuman',()=>toast(`Hari ${S.hari}: ${unp()}% dewasa menganggur, ${S.low.length} lowongan, ${S.saran.filter(s=>s.st=='Direncanakan').length} rencana update`)]]);
+m(-3.5,0,-8.4,.8,1.5,.5,0x333333);ob(-3.5,-8.4,'Mesin absen',AC.kerja);m(11,0,3,.8,1.6,.8,0x9bd1ef);ob(11,3,'Dispenser',[['Minum',()=>doAct('Minum',2,()=>nd('energi',3))]]);plant(11,8);plant(-11,8)},
+sekolah:(m,gl,ob,seat,plant)=>{for(let r=0;r<3;r++)for(let c=0;c<4;c++){const x=-7.5+c*5,z=-1+r*3.2;m(x,0,z,2,.8,1.2,0xc9a66b);seat(x,z+1.1,0x5aa9e6);ob(x,z,'Meja siswa',AC.belajar)}
+m(0,.6,-8.6,8,2.2,.2,0x2a6f4f);ob(0,-8.6,'Papan tulis',AC.belajar);m(0,0,-6,3,.9,1.4,0xb08968);seat(0,-4.8,0x6d597a);ob(0,-6,'Meja guru',[['Mengajar (khusus Guru)',()=>S.pjob=='Guru'?AC.kerja[0][1]():toast('Khusus Guru')]]);
+m(10.8,0,-3,1.2,3,7,0x8d6e63);[0xe63946,0x457b9d,0xf4a261,0x2a9d8f].forEach((c,i)=>m(10.15,.4+i*.7,-3,.05,.5,6.4,c));ob(10.8,-3,'Perpustakaan',AC.buku);plant(-11,8);plant(11,8)},
+puskesmas:(m,gl,ob,seat,plant)=>{m(-6,0,3,6,1.1,1.2,0xffffff);m(-6,1.1,3,2,.6,.1,0x222222);ob(-6,3,'Pendaftaran',[['Ambil nomor antrean',()=>toast('Nomor antrean: '+(1+(S.hari*7)%30))]]);for(let i=0;i<4;i++)seat(3+i*1.8,5,0x5aa9e6);ob(5.7,5,'Kursi tunggu',AC.duduk);
+for(const x of[-8,8]){m(x,0,-6,3,.7,4.5,0xe8f3f1);m(x,.7,-7.5,2.6,.25,1,0xffffff);ob(x,-6,'Ranjang periksa',[['Periksa kesehatan (Rp25.000)',()=>{if(S.role!='Lurah'&&S.dompet<25000)return toast('Uang tidak cukup');doAct('Pemeriksaan',5,()=>{if(S.role!='Lurah')S.dompet-=25000;nd('energi',25);nd('bersih',10);nd('hibur',4)})}]])}
+m(0,0,-5,1.2,.15,1.2,0x333333);ob(0,-5,'Timbangan',[['Timbang badan',()=>toast('Berat badan: '+(55+hash(S.name)%20)+' kg')]]);m(11,0,-2,1.2,2.6,2.4,0xffffff);ob(11,-2,'Lemari obat',[['Beli vitamin (Rp20.000)',()=>{if(S.dompet<2e4)return toast('Uang tidak cukup');doAct('Minum vitamin',2,()=>{S.dompet-=2e4;nd('energi',15)})}]]);
+m(0,0,-1,3,.9,1.3,0xb08968);ob(0,-1,'Meja dokter',[['Bertugas (Dokter/Perawat)',()=>S.pjob=='Dokter'||S.pjob=='Perawat'?AC.kerja[0][1]():toast('Khusus Dokter/Perawat')]]);plant(-11,8)},
+pasar:(m,gl,ob,seat,plant)=>{const C=[0xf4a261,0x90be6d,0xf9c74f,0xe76f51],NM2=['Lapak sayur','Lapak buah','Lapak ikan','Lapak jajanan'];for(let k=0;k<4;k++){const x=-9+k*6;m(x,0,-5,4,.9,1.6,0xb08968);m(x,.9,-5,3.4,.3,1.2,C[k]);m(x-1.8,0,-5.9,.15,3,.15,0x6d4c41);m(x+1.8,0,-5.9,.15,3,.15,0x6d4c41);m(x,3,-5.3,4.4,.2,2.6,C[k]);ob(x,-5,NM2[k],[['Belanja',()=>openP('Toko')],['Tawar-menawar',()=>doAct('Menawar',3,()=>nd('hibur',4))],['Jual barang',()=>openP('Inventaris')]])}
+m(7,0,5,4,1,1.4,0xe9c46a);ob(7,5,'Kasir',[['Belanja',()=>openP('Toko')]]);m(-9,0,5.5,1.6,.8,1.6,0xe6d3a3);ob(-9,5.5,'Karung beras',[['Cek harga beras',()=>toast('Beras 5 kg: Rp70.000')]])}};
+mkRoom=function(t){const [hw,hd,fc,wc]=RS[t],g=new THREE.Group(),il=[];
+const m=(x,y,z,w,h,d,c)=>bx(g,x,y,z,w,h,d,c),gl=(x,y,z,w,h,d,mat)=>{const q=new THREE.Mesh(gB,mat||wm);q.scale.set(w,h,d);q.position.set(x,y,z);g.add(q)};
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(hw*2,hd*2),new THREE.MeshLambertMaterial({map:ftex(fc,t)}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;g.add(fl);
+m(0,0,-hd,hw*2,3.6,.4,wc);m(-hw,0,0,.4,3.6,hd*2,wc);m(hw,0,0,.4,3.6,hd*2,wc);m(-hw/2-1.5,0,hd,hw-3,1.1,.4,wc);m(hw/2+1.5,0,hd,hw-3,1.1,.4,wc);m(0,0,-hd+.25,hw*2,.3,.15,0x8a6a4f);
+for(const k of[-1,1]){m(k*hw*.55,1.4,-hd+.22,2.8,1.8,.12,0xffffff);gl(k*hw*.55,2.3,-hd+.3,2.4,1.4,.1);m(k*hw*.55-1.7,1.2,-hd+.3,.5,2.2,.2,0xe76f51);m(k*hw*.55+1.7,1.2,-hd+.3,.5,2.2,.2,0xe76f51)}m(0,0,hd-.2,2.6,.04,.5,0x6d4c41);m(-hw+.3,0,0,.12,1.1,hd*2,0x8a6a4f);m(hw-.3,0,0,.12,1.1,hd*2,0x8a6a4f);m(0,0,-hd+.3,hw*2,1.1,.12,0x8a6a4f);m(0,3.3,-hd+.3,hw*2,.12,.12,0xffffff);m(0,1.9,-hd+.25,2.2,1.4,.08,0x6d4c41);m(0,2,-hd+.3,1.9,1.1,.08,[0xf4a261,0x90be6d,0x5aa9e6,0xe76f51,0xb388eb][hw%5]);m(-hw+.3,1.8,-2,.08,1.2,2.2,0x6d4c41);m(-hw+.34,1.9,-2,.08,.9,1.8,0x9bd1ef);gl(0,3.5,0,1.3,.1,1.3,lampM2);gl(-hw/2,3.5,0,.9,.1,.9,lampM2);gl(hw/2,3.5,0,.9,.1,.9,lampM2);
+const ob=(x,z,n,a)=>il.push({x,z,n,fn:()=>menu(n,a)}),seat=(x,z,c)=>{m(x,0,z,.9,.5,.9,c);m(x,.5,z+.4,.9,.8,.15,c)},plant=(x,z)=>{m(x,0,z,.7,.6,.7,0xc0714f);gl(x,1.2,z,1,1,1,lfM);ob(x,z,'Tanaman hias',AC.tanam)};
+il.push({x:0,z:hd-1,n:'Keluar',fn:exitR});BUILD[t](m,gl,ob,seat,plant,hw,hd);m(0,3.6,0,hw*2,.3,hd*2,0xf8f4ea);const lt=new THREE.PointLight(0xfff0d0,1,70);lt.position.set(0,3,0);for(const k of[-1,1]){const l2=new THREE.PointLight(0xffe2b8,.5,40);l2.position.set(k*hw/2,3,k*hd/3);g.add(l2)}g.add(lt);g.position.set(OX,0,OZ);scene.add(g);return ROOMS[t]={g,hw,hd,il}};
+/* HUD kebutuhan, gaji, taman, login Lurah */
+const nde=document.createElement('div');nde.style.cssText='font-size:12px;margin-top:2px';$('#tl').appendChild(nde);
+const _nu2=npcUpd;npcUpd=function(dt){_nu2(dt);const d=dt*.04,n=N();n.lapar=Math.max(0,n.lapar-3*d);n.energi=Math.max(0,n.energi-2.5*d);n.bersih=Math.max(0,n.bersih-2*d);n.hibur=Math.max(0,n.hibur-3*d);const t=`🍚${n.lapar|0} ⚡${n.energi|0} 🚿${n.bersih|0} 🎮${n.hibur|0}`;if(nde.textContent!=t)nde.textContent=t;
+if(IN){let b=null,bd=3.2;IN.il.forEach(o=>{const e=Math.hypot(o.x+OX-P.position.x,o.z+OZ-P.position.z);if(e<bd){bd=e;b=o}});$('#it').textContent=b?b.n.slice(0,10):'Aksi'}};
+const _dy=dayTick;dayTick=function(){const pg=S.pgaji,half=S.role=='Warga'&&S.pjob&&!S.shift;if(half)S.pgaji=Math.round(pg/2);_dy();S.pgaji=pg;S.shift=0;if(half)toast('Kemarin tidak bekerja: gaji dipotong 50%');else if(Math.min(...Object.values(N()))<20)toast('Kebutuhanmu rendah: makan, mandi, atau istirahat!')};
+const _it2=interact;interact=function(){if(!IN&&!pOpen&&!near&&Math.abs(P.position.x-20)<14&&Math.abs(P.position.z+20)<14)return menu('Taman Balai Desa',[['Jogging santai',()=>doAct('Jogging',6,()=>{S.h+=1;nd('hibur',15);nd('energi',-15);nd('lapar',-8);nd('bersih',-8)})],['Duduk di bangku',AC.duduk[0][1]],['Memberi makan burung',()=>doAct('Memberi makan burung',3,()=>nd('hibur',8))]]);_it2()};
+const _lg=login;login=function(){const k=($('#kl').value||'').trim();let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(d&&d.role=='Lurah'&&!k)return toast('Akun ini Lurah: isi Kode Lurah');
+if(k){const h=''+hash('L'+k);let s=null;try{s=localStorage.getItem('alcaraz_lurah');if(k.toUpperCase()!='LURAH2026')return toast('Kode Lurah salah');}catch(e){}ROLE='Lurah'}else ROLE='Warga';_lg();if(k&&started){try{if(!localStorage.getItem('alcaraz_lurah'))localStorage.setItem('alcaraz_lurah',''+hash('L'+k))}catch(e){}}};
+/* ===== V18: langsung registrasi, KTP wajib screenshot ===== */
+login=function(){const nm=($('#in').value||'').trim().slice(0,14),k=($('#kl').value||'').trim();if(!nm)return toast('Isi nama dulu');const LU=ON.user?ON.owner:k.toUpperCase()=='LURAH2026';if(!k&&!LU)return toast('Isi kode warga');
+let d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(d&&d.name==nm){if(d.role=='Lurah'&&!LU)return toast('Kode warga tidak dikenali');startGame(1);return setTimeout(()=>openP('KTP'),700)}
+const pin=$('#pin').value;if(!/^\d{4,6}$/.test(pin))return toast('Buat password: 4–6 angka');
+S.name=nm;S.pinH=hash(nm+pin);S.role=LU?'Lurah':'Warga';S.kode=LU?'':k.slice(0,12);ROLE=S.role;let bi=0,bd=1e9;const fr=HP.map((_,i)=>i).filter(i=>i%5!=3);fr.forEach(i=>{const e=Math.hypot(HP[i][0]+20,HP[i][1]+22);if(e<bd){bd=e;bi=i}});if(S.role=='Warga')bi=ON.uid?fr[hash(ON.uid)%fr.length]:Pk(fr);
+S.rumah=bi;S.ktp={nik:'3375'+String(1e11+(hash(nm)*97)%9e11).padStart(12,'0')};S.dompet=S.role=='Lurah'?1e15:2e6;S.px=HP[bi][0];S.pz=HP[bi][1]+5.5;P.position.set(S.px,0,S.pz);startGame(0);setTimeout(()=>openP('KTP'),700)};
+const _kt=V.KTP;V.KTP=()=>`<p style="color:#e63946"><b>⚠️ WAJIB SCREENSHOT KTP INI SEKARANG.</b><br><small>Simpan NIK dan nomor rumahmu sebagai bukti identitas.</small></p>`+_kt()+(S.ktp?`<p><b>Arahan:</b><br><small>1. Cari Rumah No.${S.rumah+1} (rumahmu, satu-satunya rumah yang bisa kamu masuki).<br>2. Buka menu Peta untuk navigasi ke Balai Desa.<br>3. Di Balai Desa, lihat Papan Lowongan dan lamar pekerjaan.<br>4. Jaga lapar, energi, kebersihan, dan hiburanmu.</small></p>`:'');
+/* ===== V19: baliho endorse ===== */
+const ADS0=[['SEWA BALIHO','Pasang iklanmu di Desa Alcaraz','#ff8f6b'],['ENDORSE DI SINI','Brand kamu dilihat seluruh warga','#5aa9e6'],['JAJANAN DESA','Kuliner lokal, tanya Lurah','#6cc07a'],['PROMO PASAR','Diskon akhir pekan','#b388eb'],['LOWONGAN KERJA','Cek Papan di Balai Desa','#ffd166'],['DESA ALCARAZ','Satu Desa, Banyak Cerita','#ff8f6b'],['BUTUH SPONSOR?','Hubungi Lurah Alcaraz','#5aa9e6'],['IKLAN ANDA','Slot kosong tersedia','#6cc07a']],BP=[[-100,-120],[-20,-40],[60,-40],[100,0],[-60,40],[20,80],[100,120],[-140,0]],IS='width:100%;margin:3px 0;padding:6px;border-radius:8px;border:1px solid #999;font:inherit;user-select:text;-webkit-user-select:text;touch-action:auto';
+function drawAd(o){const c=o.c.getContext('2d'),[t,s,col]=o.a;c.fillStyle=col;c.fillRect(0,0,512,256);c.fillStyle='#ffffff66';c.fillRect(0,170,512,86);c.fillStyle='#2d3a4f';c.textAlign='center';c.font='700 50px sans-serif';c.fillText(t.slice(0,18),256,110);c.font=(o.img?'600 22px':'600 27px')+' sans-serif';c.fillText(s.slice(0,34),o.img?340:256,215);if(o.img){const r=Math.min(120/o.img.width,70/o.img.height);c.drawImage(o.img,20,178,o.img.width*r,o.img.height*r)}c.font='600 20px sans-serif';c.textAlign='right';c.fillText('IKLAN',500,34);c.textAlign='center';o.tex.needsUpdate=true}
+const BL=BP.map((p,i)=>{const c=document.createElement('canvas');c.width=512;c.height=256;const tex=new THREE.CanvasTexture(c),g=new THREE.Group(),o={x:p[0],z:p[1]+4.8,a:ADS0[i].slice(),c,tex};
+const bk=new THREE.Mesh(gB,M(0x444444));bk.scale.set(10.4,5.4,.4);bk.position.y=6.5;const pl=new THREE.Mesh(new THREE.PlaneGeometry(10,5),new THREE.MeshBasicMaterial({map:tex}));pl.position.set(0,6.5,-.21);pl.rotation.y=Math.PI;g.add(bk,pl);
+for(const k of[-3.5,3.5]){const q=new THREE.Mesh(gB,M(0x6b6f76));q.scale.set(.4,6,.4);q.position.set(k,3,0);g.add(q)}g.position.set(o.x,0,o.z);scene.add(g);drawAd(o);return o});
+function adMenu(i){const b=BL[i],lu=S.role=='Lurah';open('Baliho',()=>`<p><b>${b.a[0]}</b><br>${b.a[1]}</p>`+(lu?`<input id="at" maxlength="18" value="${b.a[0]}" style="${IS}"><input id="as" maxlength="34" value="${b.a[1]}" style="${IS}"><button class="o" onclick="A.adSave(${i})">Simpan teks iklan</button><p><small>Logo sponsor (gambar):</small><input type="file" accept="image/*" onchange="A.adLogo(${i},this)" style="${IS}"></p><p><input id="ab2" type="number" placeholder="Nominal endorse (Rp)" style="${IS}"><button onclick="A.adPay(${i})">Catat pendapatan endorse ke kas</button></p>`:'<p><small>Ingin pasang iklan atau endorse? Hubungi Lurah.</small></p>'))}
+Object.assign(A,{adSave(i){const b=BL[i],cz=v=>(v||'').replace(/["<>]/g,'').trim();b.a[0]=cz($('#at').value)||b.a[0];b.a[1]=cz($('#as').value)||b.a[1];drawAd(b);S.ads=BL.map(o=>[o.a[0],o.a[1]]);toast('Baliho diperbarui');draw()},
+adPay(i){const v=+$('#ab2').value;if(!(v>0))return toast('Isi nominal endorse');S.kas+=v;tx('Endorse baliho: '+BL[i].a[0],v);toast('Pendapatan endorse dicatat');draw()}});
+const _ld2=load;load=function(){_ld2();BL.forEach((b,i)=>{if(S.ads&&S.ads[i]){b.a[0]=S.ads[i][0];b.a[1]=S.ads[i][1];drawAd(b)}})};
+const _it3=interact;interact=function(){if(!IN&&!pOpen&&!near){const i=BL.findIndex(o=>Math.hypot(o.x-P.position.x,o.z-P.position.z)<9);if(i>=0)return adMenu(i)}_it3()};
+/* ===== V20: visual lebih realistis + konten jangka panjang ===== */
+const lampM2=M(0xfff3b0,{emissive:0xffe9a0,emissiveIntensity:.9});
+function tx2(c1,c2,n){const k=document.createElement('canvas');k.width=k.height=128;const x=k.getContext('2d');x.fillStyle=c1;x.fillRect(0,0,128,128);x.globalAlpha=.25;x.fillStyle=c2;for(let i=0;i<n;i++)x.fillRect(Math.random()*128,Math.random()*128,2+Math.random()*3,2+Math.random()*3);const T=new THREE.CanvasTexture(k);T.wrapS=T.wrapT=THREE.RepeatWrapping;return T}
+const gt=tx2('#9fd88b','#5fae55',280);gt.repeat.set(70,70);ground.material.map=gt;ground.material.color.set(0xffffff);ground.material.needsUpdate=true;
+const dsh=[];RD.forEach(v=>{for(let t=-168;t<168;t+=8){if(RD.some(r=>Math.abs(t-r)<7))continue;dsh.push([v,t,0],[t,v,1])}});
+inst(gB,M(0xffffff),dsh.length,i=>{const d=dsh[i];dm.position.set(d[0],.07,d[1]);dm.scale.set(d[2]?3:.3,.02,d[2]?.3:3)});
+const swk=[];for(let a=0;a<2;a++)RD.forEach(v=>{for(let j=0;j<8;j++)for(const s of[-1,1])swk.push([v+s*5.2,(RD[j]+RD[j+1])/2,a])});
+inst(gB,M(0xd8d0c0),swk.length,i=>{const w=swk[i];dm.scale.set(w[2]?32:2.4,.18,w[2]?2.4:32);dm.position.set(w[2]?w[1]:w[0],.09,w[2]?w[0]:w[1])},1);
+const gGab=new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-.5,-.5),new THREE.Vector2(.5,-.5),new THREE.Vector2(0,.5)]),{depth:1,bevelEnabled:false});gGab.translate(0,0,-.5);roof.geometry=gGab;
+HP.forEach((p,i)=>{const h=hs[i];dm.rotation.set(0,(i%2)*Math.PI/2,0);dm.position.set(p[0],4*h[2]+1.5,p[1]);dm.scale.set(7.6,3.2,8.6);dm.updateMatrix();roof.setMatrixAt(i,dm.matrix)});roof.instanceMatrix.needsUpdate=true;
+inst(gB,M(0x8a5a3c),HN,i=>{const p=HP[i];dm.position.set(p[0]+2.3,1.2,p[1]+3.55);dm.scale.set(1.3,2.4,.25)});
+inst(gB,M(0xb7b0a4),HN,i=>{const p=HP[i];dm.position.set(p[0]+2.3,.1,p[1]+4.2);dm.scale.set(2.2,.2,1.3)});
+inst(gB,M(0xffffff),HN,i=>{const p=HP[i];dm.position.set(p[0],2.2*hs[i][2],p[1]+3.42);dm.scale.set(2.5,1.8,.2)});
+inst(gB,M(0xb5654a),HN,i=>{const p=HP[i];dm.position.set(p[0]+2,4*hs[i][2]+2.6,p[1]-1.5);dm.scale.set(.9,2.6,.9)},1);
+inst(gB,M(0xffffff),HN,i=>{const p=HP[i];dm.position.set(p[0],.55,p[1]+3.85);dm.scale.set(2.4,.5,.5);return Pk(['#ff6b8b','#ffd166','#c77dff','#ff9f68'])});
+inst(new THREE.IcosahedronGeometry(.75,0),M(0x58b368),HN*2,i=>{const p=HP[i>>1];dm.position.set(p[0]+(i&1?3.3:-3.3),.6,p[1]+3.9)},1);
+function dress(o){const e=M(0x222222);for(const s of[-1,1]){const q=new THREE.Mesh(gH,e);q.scale.set(.2,.28,.2);q.position.set(s*.16,2.45,.38);o.add(q);const a=new THREE.Mesh(gB,o.body.material);a.scale.set(.2,.8,.2);a.position.set(s*.62,1.45,0);o.add(a)}o.legs.forEach(l=>{const sh=new THREE.Mesh(gB,M(0x2b2b2b));sh.scale.set(.34,.14,.46);sh.position.set(0,-.88,.06);l.add(sh)})}
+[P,...NP.map(n=>n.o)].forEach(dress);
+const sen=v=>NP.forEach(n=>n.sen=cl(n.sen+v,0,100)),EV=[
+{t:'Jalan rusak',x:'Warga mengeluh jalan berlubang dekat pasar.',c:[['Perbaiki (Rp25jt)',()=>spend(25e6,'Perbaiki jalan')&&(S.dev=Math.min(100,S.dev+3),sen(3))],['Tunda',()=>sen(-3)]]},
+{t:'Gotong royong',x:'Warga ingin kerja bakti membersihkan desa.',c:[['Sediakan konsumsi (Rp5jt)',()=>spend(5e6,'Konsumsi gotong royong')&&sen(4)],['Tanpa konsumsi',()=>sen(1)]]},
+{t:'Pasar malam',x:'Pedagang minta izin membuka pasar malam.',c:[['Izinkan (pajak +Rp8jt)',()=>{S.kas+=8e6;tx('Pajak pasar malam',8e6);sen(3)}],['Tolak',()=>sen(-2)]]},
+{t:'Wabah flu ringan',x:'Beberapa warga mulai flu.',c:[['Penyuluhan (Rp10jt)',()=>spend(10e6,'Penyuluhan kesehatan')&&sen(2)],['Abaikan',()=>sen(-4)]]},
+{t:'Sponsor datang',x:'Sebuah brand ingin endorse baliho desa.',c:[['Terima (+Rp15jt)',()=>{S.kas+=15e6;tx('Endorse sponsor',15e6)}],['Tolak',()=>0]]},
+{t:'Lomba 17-an',x:'Panitia meminta dana lomba warga.',c:[['Danai lomba (Rp12jt)',()=>spend(12e6,'Lomba warga')&&sen(6)],['Tidak ada lomba',()=>sen(-2)]]}];let CE=null;
+function EVC(i){const e=CE;closeP();e.c[i][1]();toast('Keputusan dijalankan')}
+const _dy2=dayTick;dayTick=function(){_dy2();if(Math.random()<.45){const i=(Math.random()*EV.length)|0;if(S.role=='Lurah')S.ev=i;else toast('Kabar desa: '+EV[i].t)}};
+const _nu3=npcUpd;npcUpd=function(dt){_nu3(dt);if(S.ev>=0&&S.role=='Lurah'&&!pOpen&&!IN){CE=EV[S.ev];S.ev=-1;open('Kejadian: '+CE.t,()=>`<p>${CE.x}</p>`+CE.c.map((c,i)=>`<button onclick="EVC(${i})">${c[0]}</button>`).join(''))}};
+const _sg2=startGame;startGame=function(c){_sg2(c);const d=new Date().toDateString();if(S.last!=d){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last==y?(S.streak||0)+1:1;S.last=d;if(S.role=='Warga'){const r=Math.min(5e4*S.streak,5e5);S.dompet+=r;setTimeout(()=>toast('Hadiah login hari ke-'+S.streak+': '+rp(r)),2500)}}};
+const _pf=V.Profil;V.Profil=()=>{const k=SK(),xp=k.baca+k.belajar+k.kerja*2;return _pf()+`<p>Level ${1+(xp/5|0)} · Baca ${k.baca} · Belajar ${k.belajar} · Kerja ${k.kerja}</p><p>Login berturut-turut: ${S.streak||1} hari</p>`};
+/* ===== V21: nomor rumah, langit, info warga, logo sponsor ===== */
+const NS=[];for(let i=0;i<24;i++){const c=document.createElement('canvas');c.width=128;c.height=64;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthWrite:false}));s.scale.set(3.2,1.6,1);s.visible=false;s.userData={c,k:''};scene.add(s);NS.push(s)}
+function setNo(s,n,own){const u=s.userData,k=n+(own?'*':'');if(u.k==k)return;u.k=k;const g=u.c.getContext('2d');g.clearRect(0,0,128,64);g.fillStyle=own?'#ffd166':'#fffaf0';g.fillRect(6,8,116,46);g.fillStyle='#2d3a4f';g.font='700 32px sans-serif';g.textAlign='center';g.fillText((own?'★ ':'')+(n+1),64,43);s.material.map.needsUpdate=true}
+let nt=0;function upNo(dt){nt+=dt;if(nt<.4)return;nt=0;if(IN){NS.forEach(s=>s.visible=false);return}const a=[];HP.forEach((p,i)=>{const d=Math.hypot(p[0]-P.position.x,p[1]-P.position.z);if(d<45)a.push([d,i])});a.sort((x,y)=>x[0]-y[0]);NS.forEach((s,j)=>{const e=a[j];if(!e){s.visible=false;return}const p=HP[e[1]];setNo(s,e[1],e[1]==S.rumah);s.position.set(p[0],4*hs[e[1]][2]+5.4,p[1]);s.visible=true})}
+const SKYG=new THREE.Group();scene.add(SKYG);const cm=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.92,fog:false}),cg=new THREE.SphereGeometry(1,8,6);
+for(let i=0;i<18;i++){const c=new THREE.Group();for(let j=0;j<4;j++){const m=new THREE.Mesh(cg,cm);m.scale.set(R(8,16),R(4,6),R(6,10));m.position.set(j*9-14,R(-1,2),R(-3,3));c.add(m)}c.position.set(R(-170,170),R(65,95),R(-170,170));SKYG.add(c)}
+const spA=new Float32Array(900);for(let i=0;i<300;i++){const a=R(0,6.28),b=R(.15,1.5);spA[i*3]=Math.cos(a)*Math.cos(b)*300;spA[i*3+1]=Math.sin(b)*300;spA[i*3+2]=Math.sin(a)*Math.cos(b)*300}
+const stg=new THREE.BufferGeometry();stg.setAttribute('position',new THREE.BufferAttribute(spA,3));const stm=new THREE.PointsMaterial({color:0xffffff,size:1.6,sizeAttenuation:false,transparent:true,opacity:0,fog:false}),stars=new THREE.Points(stg,stm);stars.frustumCulled=false;scene.add(stars);
+function upSky(dt){SKYG.position.set(P.position.x,0,P.position.z);SKYG.children.forEach((c,i)=>{c.position.x+=dt*(1+i%3*.4);if(c.position.x>180)c.position.x=-180});stars.position.copy(P.position);const s=Math.max(0,Math.sin(Math.PI*(S.h-6)/12)),d=Math.min(1,s*2.5);stm.opacity=1-d;cm.color.setScalar(.35+.65*d)}
+const _nu4=npcUpd;npcUpd=function(dt){_nu4(dt);upNo(dt);upSky(dt)};
+const cz2=v=>(v||'').replace(/["<>]/g,'').trim();
+V['Info Desa']=()=>{const lu=S.role=='Lurah';return `<p><b>📢 Pengumuman Lurah</b><br>${S.info||'Belum ada pengumuman.'}</p>`+(lu?`<textarea id="inf" maxlength="200" style="${IS};height:60px">${S.info||''}</textarea><button class="o" onclick="A.infoSave()">Simpan pengumuman</button>`:'')+`<p><b>📊 Kabar desa</b><br><small>Hari ${S.hari} · ${NP.length} warga · menganggur ${unp()}% · ${S.low.length} lowongan · bahagia ${S.bahagia|0}%</small></p><p><b>🤝 Iklan & Endorse</b><br><small>Ingin pasang iklan atau jadi sponsor game ini? Hubungi pembuat game${S.ig?': '+S.ig:'.'} Iklan tampil di baliho berlabel IKLAN.</small></p>`+(lu?`<input id="igk" maxlength="40" value="${S.ig||''}" placeholder="Kontak IG/WA pengiklan, mis. @namamu" style="${IS}"><button onclick="A.igSave()">Simpan kontak iklan</button>`:'')};
+Object.assign(A,{infoSave(){S.info=cz2($('#inf').value).slice(0,200);toast('Pengumuman disimpan');draw()},igSave(){S.ig=cz2($('#igk').value).slice(0,40);toast('Kontak iklan disimpan');draw()},
+adLogo(i,el){const f=el.files&&el.files[0];if(!f)return;if(f.size>3e6)return toast('Gambar maksimal 3 MB');const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),r=Math.min(1,300/im.width,150/im.height);c.width=Math.max(1,im.width*r);c.height=Math.max(1,im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/png'),j=new Image();j.onload=()=>{BL[i].img=j;(S.logos=S.logos||{})[i]=u;drawAd(BL[i]);toast('Logo sponsor dipasang')};j.src=u};im.src=fr.result};fr.readAsDataURL(f)}});
+ML.splice(1,0,'Info Desa');MW.splice(1,0,'Info Desa');
+const _ld3=load;load=function(){_ld3();if(S.logos)for(const k in S.logos){const j=new Image();j.onload=()=>{BL[k].img=j;drawAd(BL[k])};j.src=S.logos[k]}};
+/* ===== V22: online (room + db) ===== */
+const ON={room:null,db:null,user:null,uid:null,owner:false,chat:[],msg:'',mt:0,lm:null,sg:null,ws:[]},RPM=new Map(),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ond=document.createElement('div');ond.style.cssText='font-size:12px';$('#tl').appendChild(ond);
+const W2=(p,d)=>ON.db.doc(p).set(d).then(()=>1,()=>{toast('Tidak punya izin menulis. Minta Lurah memberi akses Contributor.');return 0});
+const firebaseConfig={
+ apiKey:"AIzaSyDqDgefWj6GDows4u6ps26ceH2IPjL4orc",
+ authDomain:"desa-alcaraz-digital-ef3fd.firebaseapp.com",
+ databaseURL:"https://desa-alcaraz-digital-ef3fd-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId:"desa-alcaraz-digital-ef3fd",
+ storageBucket:"desa-alcaraz-digital-ef3fd.firebasestorage.app",
+ messagingSenderId:"775682720975",
+ appId:"1:775682720975:web:44049a8189dac0f813e3ba",
+ measurementId:"G-SJWVP7XNSR"
+};
+(async()=>{
+ try{
+  if(!window.firebase)throw new Error('SDK Firebase belum termuat');
+  if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+  const auth=firebase.auth(),db=firebase.database();
+  ON.db=db; ON.root=db.ref('worlds/desa-utama'); ON.state=ON.root.child('state');
+  await auth.signInAnonymously();
+  ON.uid=auth.currentUser.uid;
+  const playersRef=db.ref('worlds/desa-utama/players');
+  const ownRef=playersRef.child(ON.uid);
+  ON.room={
+   onPeers(callback){playersRef.on('value',snap=>{
+    const peers=[];
+    snap.forEach(child=>{const id=child.key;peers.push({peer:id,isMe:id===ON.uid,kind:'viewer',presence:child.val()||{}})});
+    callback({peers});
+   },err=>{ond.textContent='⚠️ Database: '+err.message});},
+   presence(data){ownRef.set(data).catch(err=>{ond.textContent='⚠️ Gagal kirim posisi: '+err.message})}
+  };
+  await ownRef.onDisconnect().remove();
+  ON.room.onPeers(onPeers,()=>{});
+  ond.textContent='🌐 Firebase tersambung';
+ }catch(e){
+  console.error('Firebase multiplayer:',e);
+  ond.textContent='⚠️ Offline: '+(e.message||'koneksi Firebase gagal');
+ }
+})();
+const tags=()=>{const c=document.createElement('canvas');c.width=256;c.height=64;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthWrite:false}));s.scale.set(4,1,1);s.userData={c,t:''};return s};
+function setTag(s,t,bg){const u=s.userData;if(u.t==t)return;u.t=t;const g=u.c.getContext('2d');g.clearRect(0,0,256,64);g.fillStyle=bg||'#fffaf0cc';g.fillRect(4,10,248,44);g.fillStyle='#2d3a4f';g.font='700 26px sans-serif';g.textAlign='center';g.fillText(t.slice(0,16),128,43);s.material.map.needsUpdate=true}
+const BAD=/anjing|bangsat|kontol|memek|tolol|goblok/gi,clean=t=>String(t||'').replace(/(https?:|www[.])[^ ]*/gi,'[link]').replace(BAD,'***').slice(0,80);
+function chatIn(n,m){ON.chat.push([String(n).slice(0,14),clean(m)]);ON.chat=ON.chat.slice(-30);if(cur&&cur[0]=='Obrolan')draw();else toast('\ud83d\udcac '+String(n).slice(0,12)+': '+clean(m).slice(0,40))}
+function onPeers(ch){const ids=new Set();ch.peers.forEach(p=>{const q=p.presence;if(p.isMe||p.kind!='viewer'||!q||!q.n)return;ids.add(p.peer);let r=RPM.get(p.peer);if(!r){const o=mkChar(+q.c||0xff8f6b,0x2b2118);dress(o);scene.add(o);const tg=tags(),bb=tags();tg.position.y=3.6;bb.position.y=4.6;bb.visible=false;o.add(tg,bb);o.position.set(+q.x||0,0,+q.z||0);r={o,tg,bb,mt:0,bt:0,ph:0};RPM.set(p.peer,r)}
+r.p=q;setTag(r.tg,(q.ro=='Lurah'?'\ud83d\udc51 ':'')+String(q.n));if(q.mt&&q.mt!=r.mt&&q.m){r.mt=q.mt;chatIn(q.n,q.m);setTag(r.bb,clean(q.m),'#ffffffee');r.bb.visible=true;r.bt=Date.now()+6000}});
+for(const [k,r] of RPM)if(!ids.has(k)){scene.remove(r.o);RPM.delete(k)}ond.textContent='\ud83c\udf10 Online: '+(ids.size+1)}
+function upRemote(dt){const now=Date.now();RPM.forEach(r=>{const q=r.p;if(!q)return;r.o.visible=!q.i;const k=Math.min(1,dt*8);let dx=(+q.x||0)-r.o.position.x,dz=(+q.z||0)-r.o.position.z;if(Math.hypot(dx,dz)>20){r.o.position.set(+q.x||0,0,+q.z||0);dx=dz=0}r.o.position.x+=dx*k;r.o.position.z+=dz*k;let df=(+q.r||0)-r.o.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));r.o.rotation.y+=df*k;const mv=Math.hypot(dx,dz)>.15;r.ph+=mv?dt*9:0;r.o.legs[0].rotation.x=mv?Math.sin(r.ph)*.6:0;r.o.legs[1].rotation.x=mv?-Math.sin(r.ph)*.6:0;if(r.bb.visible&&now>r.bt)r.bb.visible=false})}
+let pk='';function pres(){if(!ON.room||!started)return;const o={n:S.name,x:+P.position.x.toFixed(1),z:+P.position.z.toFixed(1),r:+P.rotation.y.toFixed(2),c:S.shirt,ro:S.role,i:IN?1:0,m:ON.msg||null,mt:ON.mt||0},k=JSON.stringify(o);if(k==pk)return;pk=k;ON.room.presence(o)}
+function send(t){t=clean(t).trim();if(!t)return;ON.msg=t;ON.mt=Date.now();ON.chat.push([S.name,t]);ON.chat=ON.chat.slice(-30);pres();draw()}
+V.Obrolan=()=>`<div style="max-height:160px;overflow:auto"><small>${ON.chat.map(c=>`<b>${esc(c[0])}</b>: ${esc(c[1])}`).join('<br>')||'Belum ada obrolan.'}</small></div><input id="ch" maxlength="80" placeholder="Tulis pesan…" style="${IS}"><button class="o" onclick="A.say()">Kirim</button><p>${['Halo semuanya!','Ayo ke pasar','Ada lowongan?','Terima kasih!'].map(t=>`<button onclick="A.say2(this.textContent)">${t}</button>`).join('')}</p><small>${ON.room?'Online: pemain lain di desa membaca pesanmu.':'Offline: hanya kamu yang melihat.'} Link otomatis disamarkan.</small>`;
+let pv='';async function pubVillage(){if(!ON.db)return;const d={low:S.low,info:S.info||'',ig:S.ig||'',ads:BL.map(b=>[b.a[0],b.a[1]])},k=JSON.stringify(d);if(k==pv)return;pv=k;try{await ON.db.doc('village/state').set(d)}catch(e){pv=''}}
+let onS=0;function onlineStart(){if(onS)return;onS=1;if(ON.room)setInterval(pres,250);const db=ON.db;if(!db)return;
+if(S.role=='Lurah'){db.collection('lamar').onSnapshot(s=>{ON.lm=s.docs.map(d=>Object.assign({id:d.id},d.data()));if(cur&&cur[0]=='Pekerjaan')draw()},()=>{});db.collection('saran').onSnapshot(s=>{ON.sg=s.docs.map(d=>Object.assign({id:d.id},d.data()))},()=>{});db.collection('warga').onSnapshot(s=>{ON.ws=s.docs.map(d=>Object.assign({id:d.id},d.data()))},()=>{});setInterval(pubVillage,6000);pubVillage()}
+else if(ON.uid){db.doc('village/state').onSnapshot(s=>{if(!s.exists)return;const d=s.data();S.low=d.low||[];S.info=d.info||'';S.ig=d.ig||'';if(d.ads){S.ads=d.ads;BL.forEach((b,i)=>{const a=d.ads[i];if(a){b.a[0]=a[0];b.a[1]=a[1];drawAd(b)}})}},()=>{});
+db.doc('lamar/'+ON.uid).onSnapshot(s=>{if(!s.exists)return;const d=s.data();S.pel=d.st=='menunggu'?[{c:-1,l:d.low}]:[];if(d.st=='diterima'&&S.pjob!=d.job){S.pjob=d.job;S.pgaji=d.gaji;if(!S.pkartu.includes('Kartu '+d.job))S.pkartu.push('Kartu '+d.job);toast('Lamaran diterima: '+d.job+'!')}else if(d.st=='ditolak'&&S.tolak!=d.t){S.tolak=d.t;toast('Lamaranmu ditolak Lurah')}},()=>{});
+db.doc('saran/'+ON.uid).onSnapshot(s=>{if(!s.exists)return;(s.data().items||[]).forEach(it=>{const l=S.saran.find(x=>x.id==it.id&&x.dari==S.name);if(l&&l.st!=it.st)l.st=it.st})},()=>{});
+W2('warga/'+ON.uid,{n:S.name,k:S.kode||'',nik:S.ktp.nik,rm:S.rumah,job:S.pjob||'',gaji:S.pgaji||0,t:Date.now()})}}
+const _sg3=startGame;startGame=function(c){_sg3(c);onlineStart()};
+const _lm=A.lamar;A.lamar=function(id){if(!(ON.db&&ON.uid))return _lm(id);if(S.pjob)return toast('Kamu sudah bekerja');const l=S.low.find(x=>x.id==id);if(!l)return;W2('lamar/'+ON.uid,{n:S.name,nik:S.ktp.nik,low:id,job:l.job,gaji:l.gaji,st:'menunggu',t:Date.now()}).then(ok=>ok&&toast('Lamaran dikirim ke Lurah'))};
+const _kr=A.kirim;A.kirim=function(t){_kr(t);if(ON.db&&ON.uid&&S.role!='Lurah')W2('saran/'+ON.uid,{n:S.name,items:S.saran.filter(s=>s.dari==S.name).slice(-20)})};
+Object.assign(A,{say(){send($('#ch').value)},say2(t){send(t)},
+async olA(id,ok){const l=(ON.lm||[]).find(x=>x.id==id);if(!l)return;if(ok&&!spend(1e6,'Pelatihan '+l.job))return;try{await ON.db.doc('lamar/'+id).update({st:ok?'diterima':'ditolak'});if(ok)await ON.db.doc('warga/'+id).update({job:l.job,gaji:l.gaji})}catch(e){toast('Gagal menyimpan')}draw()},
+async sgs(uid,sid,st){const d=(ON.sg||[]).find(x=>x.id==uid);if(!d)return;try{await ON.db.doc('saran/'+uid).update({items:(d.items||[]).map(x=>x.id==sid?Object.assign({},x,{st}):x)})}catch(e){toast('Gagal menyimpan')}draw()}});
+const _pk=V.Pekerjaan;V.Pekerjaan=()=>{let h=_pk();if(S.role=='Lurah'&&ON.lm){const w=ON.lm.filter(x=>x.st=='menunggu');h+='<p><b>Pelamar online</b></p>'+(w.map(x=>`<p>${esc(x.n)} → ${esc(x.job)}<br><button class="o" onclick="A.olA('${esc(x.id)}',1)">Terima + pelatihan 1jt</button><button class="d" onclick="A.olA('${esc(x.id)}',0)">Tolak</button></p>`).join('')||'<p><small>Belum ada pelamar online.</small></p>')}return h};
+const _sr=V.Saran;V.Saran=()=>{let h=_sr();if(S.role=='Lurah'&&ON.sg){const it=[];ON.sg.forEach(d=>(d.items||[]).forEach(x=>it.push([d,x])));h+='<p><b>Kiriman warga online</b></p>'+(it.slice(-20).reverse().map(([d,x])=>`<p>[${esc(x.tipe)}] <b>${esc(d.n)}</b>: ${esc(x.teks)}<br><small>Status: ${esc(x.st)}</small><br><button class="o" onclick="A.sgs('${esc(d.id)}',${+x.id},'Direncanakan')">Rencana update</button><button onclick="A.sgs('${esc(d.id)}',${+x.id},'Selesai')">Selesai</button><button class="d" onclick="A.sgs('${esc(d.id)}',${+x.id},'Ditolak')">Tolak</button></p>`).join('')||'<p><small>Belum ada.</small></p>')}return h};
+const _wg=V.Warga;V.Warga=()=>{let h=_wg();if(S.role=='Lurah')h=`<p><b>\ud83c\udf10 Warga online terdaftar (${ON.ws.length})</b></p>`+(ON.ws.map(w=>`<p><b>${esc(w.n)}</b> · NIK ${esc(w.nik)} · Rumah No.${(+w.rm||0)+1} · ${esc(w.job||'belum bekerja')} · Lv ${+w.lv||1} · ${w.t?Math.max(0,Math.round((Date.now()-w.t)/60000))+' mnt lalu':'-'}</p>`).join('')||'<p><small>Belum ada.</small></p>')+h;return h};
+const _dy4=dayTick;dayTick=function(){const on=ON.db&&ON.uid&&S.role=='Warga',keep=S.pel;if(on)S.pel=[];_dy4();if(on)S.pel=keep;if(S.role=='Lurah'&&ON.ws.length){const og=ON.ws.reduce((a,w)=>a+(+w.gaji||0),0);if(og){S.kas-=og;tx('Gaji warga online',-og);S.kas+=og*.1;tx('Pajak warga online',og*.1)}}};
+const _nu5=npcUpd;npcUpd=function(dt){_nu5(dt);upRemote(dt)};
+ML.splice(2,0,'Obrolan');MW.splice(2,0,'Obrolan');const cbn=document.createElement('button');cbn.className='b';cbn.textContent='\ud83d\udcac';cbn.onclick=()=>openP('Obrolan');$('#tc .r').appendChild(cbn);
+/* ===== V23: UI elegan, grafis, database pemain ===== */
+sun.shadow.mapSize.set(1536,1536);
+const ndb=document.createElement('div');ndb.className='nbw';$('#tl').appendChild(ndb);nde.style.display='none';let nk='';
+const _nu6=npcUpd;npcUpd=function(dt){_nu6(dt);const n=N(),k=[n.lapar,n.energi,n.bersih,n.hibur].map(v=>v|0).join();if(k!=nk){nk=k;ndb.innerHTML=[['🍚',n.lapar],['⚡',n.energi],['🚿',n.bersih],['🎮',n.hibur]].map(([e,v])=>`<span class="nb">${e}<i><b style="width:${v}%;background:${v<25?'#e63946':'#4caf7a'}"></b></i></span>`).join('')}};
+const MI={Profil:'👤',KTP:'🪪','Info Desa':'📢',Obrolan:'💬',Peta:'🗺️',Keuangan:'💰',Warga:'👥',Pekerjaan:'💼',Toko:'🛒',Inventaris:'🎒',Misi:'✅',Saran:'📮',Pengaturan:'⚙️'};
+openMenu=function(){open('Menu',()=>`<div class="g">${(S.role=='Warga'?MW:ML).map(m=>`<button onclick="openP('${m}')"><span style="font-size:24px">${MI[m]||'•'}</span>${m}${m=='Saran'&&S.role=='Lurah'?' ('+S.saran.filter(s=>s.st=='Baru').length+')':''}</button>`).join('')}</div>`)};
+const olM=new THREE.MeshBasicMaterial({color:0x3a3f52,side:THREE.BackSide}),ow=new THREE.InstancedMesh(gB,olM,HN),orf=new THREE.InstancedMesh(gGab,olM,HN);
+HP.forEach((p,i)=>{const h=hs[i][2];dm.rotation.set(0,0,0);dm.position.set(p[0],2*h,p[1]);dm.scale.set(7.3,4*h+.3,7.3);dm.updateMatrix();ow.setMatrixAt(i,dm.matrix);dm.rotation.set(0,(i%2)*Math.PI/2,0);dm.position.set(p[0],4*h+1.5,p[1]);dm.scale.set(7.9,3.4,8.9);dm.updateMatrix();orf.setMatrixAt(i,dm.matrix)});[ow,orf].forEach(m=>{m.frustumCulled=false;scene.add(m)});
+const outM=new THREE.MeshBasicMaterial({color:0x2d3a4f,side:THREE.BackSide});
+function outl(o){[...o.children].forEach(c=>{if(c.isMesh&&(c.geometry===gC||c.geometry===gH)){const m=new THREE.Mesh(c.geometry,outM);m.position.copy(c.position);m.scale.copy(c.scale).multiplyScalar(1.08);o.add(m)}})}
+[P,...NP.map(n=>n.o)].forEach(outl);const _dr=dress;dress=function(o){_dr(o);outl(o)};
+(()=>{const g1=new THREE.ConeGeometry(.22,.8,4).translate(0,.4,0),g2=new THREE.SphereGeometry(.22,6,4).translate(0,.6,0),pts=[],fps=[];let t=0;
+while((pts.length<650||fps.length<260)&&t++<9000){const x=R(-172,172),z=R(-172,172);if(RD.some(r=>Math.abs(x-r)<6.5||Math.abs(z-r)<6.5))continue;if(B.some(b=>Math.abs(x-b.x)<b.w+1.2&&Math.abs(z-b.z)<b.d+1.2))continue;if(Math.abs(x-20)<15&&Math.abs(z+20)<15)continue;(Math.random()<.72&&pts.length<650?pts:fps).push([x,z])}
+inst(g1,M(0xffffff),pts.length,i=>{dm.position.set(pts[i][0],0,pts[i][1]);dm.scale.set(1,R(.7,1.5),1);return Pk(['#7cc86a','#6bb85a','#8fd677'])});
+inst(g2,M(0xffffff),fps.length,i=>{dm.position.set(fps[i][0],0,fps[i][1]);return Pk(['#ff6b8b','#ffd166','#ffffff','#c77dff'])})})();
+/* database pemain: simpan cloud */
+let cst=0,cbusy=0;
+async function cloudSave(force){if(!(ON.db&&ON.uid&&started)||cbusy)return;if(!force&&Date.now()-cst<45000)return;cbusy=1;cst=Date.now();try{const d=JSON.parse(JSON.stringify(S));delete d.logos;await ON.db.doc('data/users/'+ON.uid+'/save').set(d);if(S.role=='Warga'){const k=SK();await ON.db.doc('warga/'+ON.uid).set({n:S.name,k:S.kode||'',nik:S.ktp?S.ktp.nik:'',rm:S.rumah,job:S.pjob||'',gaji:S.pgaji||0,lv:1+((k.baca+k.belajar+k.kerja*2)/5|0),t:Date.now()})}}catch(e){if(!ON.cw){ON.cw=1;toast('Simpan cloud gagal (butuh akses Contributor). Data tetap di perangkat.')}}cbusy=0}
+const _sv2=save;save=function(q){S.sv=Date.now();_sv2(q);cloudSave(!q)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&started)cloudSave(1)});
+(async()=>{for(let i=0;i<40&&!(ON.db&&ON.uid);i++)await new Promise(r=>setTimeout(r,250));if(!(ON.db&&ON.uid))return;try{const s=await ON.db.doc('data/users/'+ON.uid+'/save').get();if(!s.exists)return;const c=s.data();let l=null;try{l=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!l||(c.sv||0)>(l.sv||0))localStorage.setItem(KEY,JSON.stringify(c));if(c.name)$('#in').value=c.name;$('#kl').value=c.kode||'-';toast('Data tersimpan ditemukan: '+c.name+'. Tekan Masuk untuk melanjutkan.')}catch(e){}})();
+resetG=function(){menu('Hapus semua data? Tidak bisa dibatalkan.',[['Ya, hapus semua',async()=>{try{localStorage.removeItem(KEY);localStorage.removeItem('alcaraz_lurah')}catch(e){}try{if(ON.db&&ON.uid)await ON.db.doc('data/users/'+ON.uid+'/save').delete()}catch(e){}location.reload()}]])};
+
+
+
+/* ===== V24: RTDB lowongan, data warga, pencarian, interaksi pemain ===== */
+ON.applications=[]; ON.citizens=[]; ON.application=null;
+const asArray=o=>o?Object.keys(o).map(k=>Object.assign({id:k},o[k]||{})):[];
+function rtdbErr(e){console.error(e);toast('Gagal sinkron: '+(e&&e.message||'periksa aturan Firebase'))}
+function syncJobs(){if(ON.state&&S.role==='Lurah')ON.state.child('jobs').set(S.low||[]).catch(rtdbErr)}
+function publishCitizen(){if(!ON.state||!ON.uid||!started||!S.ktp)return;const d={name:S.name,virtualNik:String(S.ktp.nik||''),house:+S.rumah||0,role:S.role,job:S.pjob||'',salary:+S.pgaji||0,level:1,updatedAt:Date.now()};ON.state.child('citizens').child(ON.uid).update(d).catch(rtdbErr)}
+function onlineStart(){
+ if(onS)return;
+ if(!ON.state||!ON.uid){ond.textContent='Menghubungkan data desa…';return}
+ onS=1;
+ if(ON.room)setInterval(pres,250);
+ const jobsRef=ON.state.child('jobs'),appsRef=ON.state.child('applications'),citRef=ON.state.child('citizens');
+ jobsRef.on('value',snap=>{S.low=asArray(snap.val()).filter(x=>x.job);S.lid=Math.max(S.lid||1,...S.low.map(x=>(+x.id||0)+1));if(cur&&cur[0]==='Pekerjaan')draw()},rtdbErr);
+ citRef.on('value',snap=>{ON.citizens=asArray(snap.val());ON.ws=ON.citizens;if(cur&&cur[0]==='Warga')draw()},rtdbErr);
+ if(S.role==='Lurah'){
+  appsRef.on('value',snap=>{ON.applications=asArray(snap.val()).filter(x=>x.status==='menunggu');if(cur&&cur[0]==='Pekerjaan')draw()},rtdbErr);
+ }else{
+  appsRef.child(ON.uid).on('value',snap=>{const a=snap.val();ON.application=a||null;if(a&&a.status==='diterima'&&S.pjob!==a.job){S.pjob=a.job;S.pgaji=+a.salary||0;if(!S.pkartu.includes('Kartu '+a.job))S.pkartu.push('Kartu '+a.job);toast('Lamaran diterima: '+a.job);save(1);publishCitizen()}else if(a&&a.status==='ditolak'&&S.lastApplicationStatus!=='ditolak'){toast('Lamaran ditolak Lurah')}S.lastApplicationStatus=a&&a.status;if(cur&&cur[0]==='Pekerjaan')draw()},rtdbErr);
+ }
+ publishCitizen();setInterval(publishCitizen,30000);
+ ond.textContent='🌐 Firebase + data desa tersambung';
+}
+const _startV24=startGame;startGame=function(c){_startV24(c);if(ON.state&&ON.uid)onlineStart();else if(!onS){const wait=setInterval(()=>{if(ON.state&&ON.uid){clearInterval(wait);onlineStart()}},500)}};
+// Lowongan Lurah disimpan bersama sehingga semua pemain melihat daftar yang sama.
+const _bukaV24=A.buka;A.buka=function(i){_bukaV24(i);syncJobs()};
+const _kqV24=A.kq;A.kq=function(id,d){_kqV24(id,d);syncJobs()};
+const _gjV24=A.gj;A.gj=function(id,d){_gjV24(id,d);syncJobs()};
+const _tutV24=A.tut;A.tut=function(id){_tutV24(id);syncJobs()};
+A.lamar=async function(id){if(!ON.state||!ON.uid)return toast('Data desa belum tersambung');if(S.pjob)return toast('Kamu sudah bekerja');if(ON.application&&ON.application.status==='menunggu')return toast('Lamaranmu masih menunggu');const l=S.low.find(x=>String(x.id)===String(id));if(!l)return toast('Lowongan tidak ditemukan');try{await ON.state.child('applications').child(ON.uid).set({name:S.name,virtualNik:String(S.ktp&&S.ktp.nik||''),job:l.job,jobId:l.id,salary:+l.gaji||0,status:'menunggu',createdAt:Date.now()});toast('Lamaran dikirim ke Lurah')}catch(e){rtdbErr(e)}};
+A.olA=async function(uid,ok){const a=ON.applications.find(x=>x.id===uid);if(!a)return toast('Data pelamar tidak ditemukan');if(ok&&!spend(1e6,'Pelatihan '+a.job))return;try{await ON.state.child('applications').child(uid).update({status:ok?'diterima':'ditolak',decidedAt:Date.now()});if(ok){await ON.state.child('citizens').child(uid).update({job:a.job,salary:+a.salary||0});toast(a.name+' diterima sebagai '+a.job)}else toast('Lamaran ditolak');draw()}catch(e){rtdbErr(e)}};
+// Tampilkan pelamar dari database RTDB di panel Pekerjaan Lurah.
+const _jobPanelV24=V.Pekerjaan;V.Pekerjaan=function(){let h=_jobPanelV24();if(S.role==='Lurah'){h+='<hr><p><b>Pelamar online</b></p>'+(ON.applications.map(a=>`<p><b>${esc(a.name)}</b> · ${esc(a.job)}<br><small>NIK virtual ${esc(a.virtualNik||'-')}</small><br><button class="o" onclick="A.olA('${esc(a.id)}',1)">Terima + pelatihan 1jt</button><button class="d" onclick="A.olA('${esc(a.id)}',0)">Tolak</button></p>`).join('')||'<p><small>Belum ada pelamar online.</small></p>')}else if(ON.application){h+='<p><b>Status lamaran online:</b> '+esc(ON.application.status)+'</p>'}return h};
+// Pencarian direktori warga berdasarkan nama atau NIK virtual game.
+function renderCitizenSearch(q=''){
+ const el=document.getElementById('citizenResults');if(!el)return;const term=String(q||'').trim().toLowerCase();
+ const local=NP.map(n=>({name:n.n,nik:n.nik,house:n.rumah,job:n.job,source:'Warga desa (NPC)',salary:n.gaji||0}));
+ const online=(ON.citizens||[]).map(w=>({name:w.name||w.n||'Warga',nik:w.virtualNik||w.nik||'',house:w.house??w.rm??0,job:w.job||'',salary:w.salary||w.gaji||0,source:'Pemain online'}));
+ const all=local.concat(online).filter(w=>!term||String(w.name).toLowerCase().includes(term)||String(w.nik).toLowerCase().includes(term));
+ el.innerHTML=all.slice(0,80).map(w=>`<div style="padding:8px 4px;border-bottom:1px solid #8883"><b>${esc(w.name)}</b> <small>(${esc(w.source)})</small><br><small>NIK virtual: ${esc(w.nik||'-')} · Rumah No.${(+w.house||0)+1}<br>${esc(w.job||'Belum bekerja')}${w.salary?' · '+rp(w.salary)+'/hari':''}</small></div>`).join('')||'<p>Warga tidak ditemukan.</p>';
+ const count=document.getElementById('citizenCount');if(count)count.textContent=`Ditemukan ${all.length} warga`;
+}
+V.Warga=function(){if(S.role!=='Lurah')return '<p>Direktori warga hanya dapat dibuka Lurah.</p>';return `<p><b>Direktori Warga Desa</b></p><p id="citizenCount">Memuat data warga…</p><input id="citizenSearch" placeholder="Cari nama atau NIK virtual…" oninput="renderCitizenSearch(this.value)" style="${IS}" autocomplete="off"><div id="citizenResults" style="max-height:48vh;overflow:auto;touch-action:pan-y"></div><small>Direktori ini menampilkan NPC dan pemain yang sudah mendaftar. NIK di sini adalah identitas virtual game, bukan NIK KTP resmi.</small>`};
+// Interaksi pemain: tombol Aksi dapat menyapa pemain lain yang berada dekat.
+function nearestRemote(){let best=null,bd=4.8;RPM.forEach((r,id)=>{if(!r.o||!r.o.visible)return;const d=Math.hypot(r.o.position.x-P.position.x,r.o.position.z-P.position.z);if(d<bd){bd=d;best={id,r,d}}});return best}
+const _interactV24=interact;interact=function(){if(pOpen)return;const hit=nearestRemote();if(hit){const q=hit.r.p||{};open('Pemain: '+esc(q.n||'Warga'),()=>`<p><b>${esc(q.n||'Warga')}</b></p><p>Peran: ${esc(q.ro||'Warga')}<br>Status: Sedang berada di dekatmu.</p><button class="o" onclick="A.say2('Halo semuanya!')">Sapa pemain</button><button onclick="closeP()">Tutup</button>`);return}_interactV24()};
+setInterval(()=>{if(!started||pOpen||!$('#it'))return;const h=nearestRemote();if(h)$('#it').textContent='Sapa';else if(near)$('#it').textContent=near.npc?'Bicara':'Masuk';else $('#it').textContent='Aksi'},250);
+// Progress tetap disimpan lokal; sinkronisasi direktori warga dilakukan terpisah ke RTDB.
+cloudSave=async function(){publishCitizen()};
+
+
+/* ===== V25: persistent world clock only (citizen-owned data is untouched) ===== */
+const WORLD_CLOCK_RATE = 2.4; // game minutes per real second; keeps existing 0.04 game-hours/second speed
+let worldClockTimer = null;
+function applyWorldClock(gameMinutes){
+  if(!Number.isFinite(gameMinutes)||gameMinutes<0)return;
+  S.hari=Math.floor(gameMinutes/1440)+1;
+  S.h=(gameMinutes%1440)/60;
+  light();
+  const c=$('#ck'); if(c)c.textContent=`Hari ${S.hari} · ${tm()} · ${part()} · ${['☀️','☁️','🌧'][W]}`;
+}
+async function updatePersistentWorldClock(){
+  if(!ON.db||!ON.uid)return;
+  const ref=ON.root.child('worldClock');
+  const offsetSnap=await ON.db.ref('.info/serverTimeOffset').once('value');
+  const serverNow=Date.now()+(Number(offsetSnap.val())||0);
+  const initialMinutes=Math.max(0,((Number(S.hari)||1)-1)*1440+(Number(S.h)||0)*60);
+  const result=await ref.transaction(current=>{
+    if(!current||!Number.isFinite(Number(current.gameMinutes))||!Number.isFinite(Number(current.lastUpdatedAt))){
+      return {gameMinutes:initialMinutes,lastUpdatedAt:serverNow};
+    }
+    const elapsed=Math.max(0,(serverNow-Number(current.lastUpdatedAt))/1000);
+    return {gameMinutes:Number(current.gameMinutes)+elapsed*WORLD_CLOCK_RATE,lastUpdatedAt:serverNow};
+  },undefined,false);
+  if(result.committed&&result.snapshot.exists()){
+    const clock=result.snapshot.val();
+    applyWorldClock(Number(clock.gameMinutes));
+  }
+}
+async function startPersistentWorldClock(){
+  for(let i=0;i<40&&!(ON.db&&ON.uid);i++)await new Promise(r=>setTimeout(r,250));
+  if(!(ON.db&&ON.uid)){toast('Jam dunia belum tersambung ke Firebase');return;}
+  try{
+    await updatePersistentWorldClock();
+    if(worldClockTimer)clearInterval(worldClockTimer);
+    worldClockTimer=setInterval(()=>updatePersistentWorldClock().catch(e=>console.warn('World clock:',e)),30000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&started)updatePersistentWorldClock().catch(e=>console.warn('World clock:',e));});
+    toast('Waktu dunia tersinkronisasi');
+  }catch(e){console.warn('World clock gagal:',e);toast('Gagal sinkron waktu dunia. Periksa Rules Firebase.');}
+}
+const _startV25=startGame;
+startGame=function(c){_startV25(c);startPersistentWorldClock();};
+
+
+/* ===== V26: mission claims once per account + realtime player chat ===== */
+const V26_MISSION_REWARD = 100000;
+const V26_MISSION_NAMES = ['Jelajahi Balai Desa','Kunjungi Pasar','Kenali 3 Warga','Jelajahi Sekolah'];
+const V26_claimed = new Set();
+const V26_pending = new Set();
+let V26_chatReady=false, V26_chatRef=null, V26_chatItems=[];const V26_chatSeen=new Set();
+function V26_missionRef(){return ON.db&&ON.uid?ON.root.child('missionClaims').child(ON.uid):null}
+async function claimMissionOnce(i){
+  const ref=V26_missionRef();
+  if(!ref){toast('Misi belum tersambung ke akun online');S.misi[i]=0;return}
+  if(V26_claimed.has(i)||V26_pending.has(i)){S.misi[i]=2;return}
+  V26_pending.add(i);
+  try{
+    const r=await ref.child(String(i)).transaction(v=>v===true?undefined:true,undefined,false);
+    if(r.committed){V26_claimed.add(i);S.misi[i]=2;S.dompet+=V26_MISSION_REWARD;tx('Misi: '+V26_MISSION_NAMES[i],V26_MISSION_REWARD,'dompet');toast('Misi selesai satu kali: '+V26_MISSION_NAMES[i]+' +'+rp(V26_MISSION_REWARD));save(1)}
+    else {V26_claimed.add(i);S.misi[i]=2;toast('Misi ini sudah pernah diklaim akunmu')}
+  }catch(e){S.misi[i]=0;toast('Gagal menyimpan misi. Periksa Rules Firebase.')}
+  finally{V26_pending.delete(i);if(cur&&cur[0]==='Misi')draw()}
+}
+async function V26_loadMissions(){
+  const ref=V26_missionRef();if(!ref)return;
+  try{const snap=await ref.once('value');const d=snap.val()||{};V26_claimed.clear();
+    for(let i=0;i<V26_MISSION_NAMES.length;i++){if(d[String(i)]===true){V26_claimed.add(i);S.misi[i]=2}}
+    if(cur&&cur[0]==='Misi')draw();
+  }catch(e){console.warn('Misi online:',e)}
+}
+function V26_startChat(){
+  if(V26_chatReady||!ON.db||!ON.uid)return;
+  V26_chatReady=true;V26_chatRef=ON.root.child('chat');
+  V26_chatRef.limitToLast(40).on('child_added',snap=>{
+    const m=snap.val();if(!m||!m.text||V26_chatSeen.has(snap.key))return;
+    V26_chatSeen.add(snap.key);V26_chatItems.push({name:String(m.name||'Warga').slice(0,18),text:clean(m.text),at:+m.at||Date.now()});
+    if(m.uid!==ON.uid&&!(cur&&cur[0]==='Obrolan'))toast('💬 '+m.name+': '+clean(m.text).slice(0,35));
+    V26_chatItems=V26_chatItems.slice(-40);
+    ON.chat=V26_chatItems.map(x=>[x.name,x.text]);
+    if(cur&&cur[0]==='Obrolan')draw();
+  });
+  V26_chatRef.limitToLast(40).once('value').then(s=>{
+    const a=[];s.forEach(c=>{const m=c.val();if(m&&m.text){V26_chatSeen.add(c.key);a.push({name:String(m.name||'Warga').slice(0,18),text:clean(m.text),at:+m.at||0})}});
+    V26_chatItems=a.slice(-40);ON.chat=V26_chatItems.map(x=>[x.name,x.text]);if(cur&&cur[0]==='Obrolan')draw();
+  }).catch(e=>console.warn('Chat:',e));
+}
+async function V26_sendChat(t){
+  t=clean(t).trim().slice(0,80);if(!t)return;
+  if(!ON.db||!ON.uid){toast('Chat belum tersambung');return}
+  try{await V26_chatRef.push({uid:ON.uid,name:String(S.name||'Warga').slice(0,18),text:t,at:firebase.database.ServerValue.TIMESTAMP});$('#ch').value='';}
+  catch(e){toast('Pesan gagal dikirim. Periksa Rules Firebase.')}
+}
+V.Obrolan=()=>`<div style="max-height:220px;overflow:auto;background:#f3f6f8;color:#263445;border-radius:10px;padding:9px"><small>${V26_chatItems.map(c=>`<p style="margin:4px 0"><b>${esc(c.name)}</b>: ${esc(c.text)}</p>`).join('')||'Belum ada pesan dari pemain lain.'}</small></div><input id="ch" maxlength="80" placeholder="Kirim pesan ke pemain…" style="${IS}"><button class="o" onclick="A.say()">Kirim</button><small>Chat global pemain Desa Alcaraz Digital. Pesan dibatasi 80 karakter.</small>`;
+A.say=()=>V26_sendChat($('#ch')?.value||'');
+A.say2=t=>V26_sendChat(t);
+V.Misi=()=>{const desc=['Datangi Balai Desa dan kenali pusat pelayanan.','Kunjungi Pasar untuk melihat pusat ekonomi desa.','Sapa 3 warga NPC yang berbeda untuk mengenal kehidupan desa.','Jelajahi Sekolah dan lihat fasilitas pendidikan.'];return '<p><b>Petualangan Desa Alcatraz</b></p>'+V26_MISSION_NAMES.map((m,i)=>{const done=V26_claimed.has(i)||S.misi[i]===2;const progress=i===2?Math.min(3,(S.misiSapa||[]).length):done?1:0;return `<div style="padding:9px;margin:7px 0;border:1px solid #8aa5a055;border-radius:10px"><b>${done?'✅':'🧭'} ${m}</b><p style="margin:5px 0"><small>${desc[i]}</small></p><small>${i===2?progress+'/3 warga dikenal':done?'Selesai':'Belum selesai'} · ${done?'Hadiah sudah diklaim':'Hadiah '+rp(V26_MISSION_REWARD)}</small>${i===2&&progress>=3&&!done?'<button class="o" onclick="V28_claimGreetingMission()">Klaim hadiah</button>':''}</div>`}).join('')+'<small>Setiap objective hanya bisa diklaim satu kali per akun. Progres objective tersimpan di perangkat; status hadiah tersimpan di Firebase.</small>';};
+const V26_oldOnlineStart=onlineStart;
+onlineStart=function(){V26_oldOnlineStart();const wait=()=>{if(ON.db&&ON.uid){V26_loadMissions();V26_startChat()}else setTimeout(wait,300)};wait()};
+
+/* ===== V27: Direktori warga lengkap + tindakan lurah tanpa menghapus data lama ===== */
+const V27_people=[];
+function V27_buildPeople(){
+  V27_people.length=0;
+  NP.forEach((n,i)=>V27_people.push({kind:'npc',key:'npc-'+i,index:i,name:n.n,nik:String(n.nik||''),house:+n.rumah||0,job:n.job||'',salary:+n.gaji||0,online:false}));
+  (ON.citizens||[]).forEach(w=>{
+    const uid=String(w.id||''); if(!uid)return;
+    // Hindari duplikasi jika warga online juga tercatat sebagai NPC lokal.
+    V27_people.push({kind:'player',key:'player-'+uid,uid,name:w.name||w.n||'Warga',nik:String(w.virtualNik||w.nik||''),house:+(w.house??w.rm??0),job:w.job||'',salary:+(w.salary||w.gaji||0),online:true,updatedAt:+w.updatedAt||+w.t||0});
+  });
+}
+function V27_renderPeople(q=''){
+ const el=document.getElementById('citizenResults'); if(!el)return;
+ const term=String(q||'').trim().toLowerCase();
+ const rows=V27_people.filter(w=>!term||w.name.toLowerCase().includes(term)||w.nik.toLowerCase().includes(term));
+ el.innerHTML=rows.map((w)=>{
+  const ix=V27_people.indexOf(w);
+  return `<div style="padding:10px 6px;border-bottom:1px solid #8885">
+   <b>${esc(w.name)}</b> <small>${w.online?'🟢 Pemain':'🏘️ NPC'}</small><br>
+   <small>NIK: <b>${esc(w.nik||'-')}</b> · Rumah No.${w.house+1}<br>${esc(w.job||'Belum bekerja')}${w.salary?' · '+rp(w.salary)+'/hari':''}</small><br>
+   <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">
+    <button class="o" onclick="V27_apply(${ix})">Ajukan pekerjaan</button>
+    <button onclick="V27_aid(${ix})">Beri bantuan</button>
+    <button onclick="V27_visit(${ix})">Kunjungi rumah</button>
+   </div></div>`;
+ }).join('')||'<p>Warga tidak ditemukan.</p>';
+ const count=document.getElementById('citizenCount');if(count)count.textContent=`Menampilkan ${rows.length} dari ${V27_people.length} warga`;
+}
+window.renderCitizenSearch=V27_renderPeople;
+V.Warga=function(){
+ if(S.role!=='Lurah')return '<p>Direktori warga hanya dapat dibuka Lurah.</p>';
+ V27_buildPeople();
+ setTimeout(()=>V27_renderPeople(''),0);
+ return `<p><b>Direktori seluruh warga desa</b></p>
+ <p id="citizenCount">${V27_people.length} warga</p>
+ <input id="citizenSearch" placeholder="Opsional: cari nama atau NIK…" oninput="V27_renderPeople(this.value)" style="${IS}" autocomplete="off">
+ <div id="citizenResults" style="max-height:52vh;overflow:auto;touch-action:pan-y"></div>
+ <small>Daftar langsung menampilkan NPC dan pemain yang sudah terdaftar. Pencarian hanya untuk memfilter, bukan syarat menampilkan data. NIK adalah NIK virtual game, bukan NIK KTP resmi.</small>`;
+};
+function V27_apply(i){
+ const w=V27_people[i];if(!w)return;
+ if(!S.low||!S.low.length){toast('Belum ada lowongan aktif. Buat lowongan di menu Pekerjaan.');return;}
+ const menu=S.low.map((l,j)=>`${j+1}. ${l.job} (${rp(+l.gaji||0)}/hari)`).join('\n');
+ const pick=prompt('Pilih lowongan dengan nomor:\n'+menu,'1');if(pick===null)return;
+ const l=S.low[Number(pick)-1];if(!l){toast('Nomor lowongan tidak valid');return;}
+ if(w.kind==='npc'){
+   if(S.pel.some(p=>p.c===w.index&&p.l===l.id)){toast('Warga ini sudah diajukan untuk lowongan tersebut');return;}
+   S.pel.push({c:w.index,l:l.id});save(1);toast('Pengajuan pekerjaan NPC ditambahkan ke daftar pelamar lokal');
+   return;
+ }
+ if(!ON.state||!ON.uid){toast('Firebase belum tersambung');return;}
+ ON.state.child('applications').child(w.uid).set({name:w.name,virtualNik:w.nik,job:l.job,jobId:l.id,salary:+l.gaji||0,status:'menunggu',createdAt:firebase.database.ServerValue.TIMESTAMP,appliedBy:ON.uid,appliedByName:S.name||'Lurah'})
+ .then(()=>toast('Pengajuan pekerjaan dikirim untuk '+w.name)).catch(rtdbErr);
+}
+function V27_aid(i){
+ const w=V27_people[i];if(!w)return;
+ const amount=100000;
+ if(w.kind==='npc'){
+  const n=NP[w.index];if(!n)return;
+  n.uang=(+n.uang||0)+amount;n.sen=Math.min(100,(+n.sen||0)+2);save(1);toast('Bantuan Rp100.000 diberikan kepada '+n.n);return;
+ }
+ if(!ON.state||!ON.uid){toast('Firebase belum tersambung');return;}
+ const ref=ON.state.child('citizens').child(w.uid).child('aidBalance');
+ ref.transaction(v=>(Number(v)||0)+amount).then(r=>{if(r.committed)toast('Bantuan Rp100.000 dicatat untuk '+w.name);}).catch(rtdbErr);
+}
+function V27_visit(i){
+ const w=V27_people[i];if(!w)return;
+ const pos=HP[Math.max(0,Math.min(HP.length-1,w.house))];if(!pos){toast('Lokasi rumah tidak tersedia');return;}
+ IN=null;P.position.set(pos[0],0,pos[1]+5);SV=null;save(1);camReset();toast('Mengunjungi rumah '+w.name+' · Rumah No.'+(w.house+1));
+}
+// Bantuan pemain online diklaim sekali secara atomik dan ditambahkan ke dompet lokal tanpa menimpa data lain.
+async function V27_claimAid(){
+ if(!ON.state||!ON.uid||!S.name||S.role!=='Warga')return;
+ const ref=ON.state.child('citizens').child(ON.uid).child('aidBalance');
+ try{
+  const r=await ref.transaction(v=>{const n=Number(v)||0;return n>0?0:undefined;},undefined,false);
+  if(r.committed){const before=Number(r.snapshot.val())||0;/* snapshot is zero after commit; amount is captured below via local transaction fallback */}
+ }catch(e){console.warn('Aid claim:',e)}
+}
+// Realtime listener: if the Lurah grants aid, transfer it once to this device's saved wallet.
+let V27_aidListening=false;
+function V27_watchAid(){
+ if(V27_aidListening||!ON.state||!ON.uid||S.role!=='Warga')return;
+ V27_aidListening=true;
+ const ref=ON.state.child('citizens').child(ON.uid).child('aidBalance');
+ ref.on('value',async snap=>{
+  const amount=Number(snap.val())||0;if(amount<=0)return;
+  try{
+   const r=await ref.transaction(v=>Number(v)>0?0:undefined,undefined,false);
+   if(r.committed){S.dompet=(Number(S.dompet)||0)+amount;tx('Bantuan dari Lurah',amount,'dompet');save(1);toast('Bantuan Rp'+amount.toLocaleString('id-ID')+' diterima');}
+  }catch(e){console.warn('Bantuan warga:',e)}
+ },rtdbErr);
+}
+const V27_oldOnlineStart=onlineStart;
+onlineStart=function(){V27_oldOnlineStart();setTimeout(V27_watchAid,700)};
+// Sapaan NPC bersifat lokal; tidak perlu menulis ke Firebase. Sapaan pemain memakai chat realtime.
+const V27_oldInteract=interact;
+interact=function(){
+ if(pOpen)return;
+ const hit=nearestRemote();
+ if(hit){const q=hit.r.p||{};open('Pemain: '+esc(q.n||'Warga'),()=>`<p><b>${esc(q.n||'Warga')}</b></p><p>Peran: ${esc(q.ro||'Warga')}<br>Status: Sedang berada di dekatmu.</p><button class="o" onclick="A.say2('Halo, ${esc(q.n||'teman')}!')">Sapa pemain</button><button onclick="closeP()">Tutup</button>`);return;}
+ if(near&&near.npc){const n=near.npc;open('Warga: '+esc(n.n),()=>`<p><b>${esc(n.n)}</b></p><p>${esc(n.job||'Warga Desa Alcaraz')} · Rumah No.${(+n.rumah||0)+1}</p><button class="o" onclick="V27_greetNpc(${NP.indexOf(n)})">Sapa warga</button><button onclick="closeP()">Tutup</button>`);return;}
+ V27_oldInteract();
+};
+function V27_greetNpc(i){const n=NP[i];if(!n)return;closeP();toast('Kamu menyapa '+n.n+'. Tidak ada uang yang diberikan.');
+ // Sapaan dan progres pengenalan warga hanya disimpan lokal; tidak ada request Firebase.
+ S.misiSapa=Array.isArray(S.misiSapa)?S.misiSapa:[];
+ if(!S.misiSapa.includes(i)){S.misiSapa.push(i);save(1);toast('Warga dikenal: '+Math.min(3,S.misiSapa.length)+'/3');}
+}
+function V28_claimGreetingMission(){if((S.misiSapa||[]).length<3)return toast('Kenali 3 warga berbeda terlebih dahulu.');if(V26_claimed.has(2)||S.misi[2]===2)return toast('Hadiah objective ini sudah diklaim.');S.misi[2]=1;claimMissionOnce(2);}
+
+/* ===== V28: objective exploration + NPC greeting local-only ===== */
+</script></body></html>
